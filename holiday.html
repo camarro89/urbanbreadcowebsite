@@ -33,7 +33,7 @@
     .hx-section { padding: 72px 0; border-top: 1px solid var(--rule); }
     .hx-hero { padding: 56px 0 72px; }
     .hx-hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-    .hx-hero img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; display: block; }
+    .hx-hero img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; display: block; }
     .hx-btn { display: inline-flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 16px 28px; background: var(--orange); color: #1a0b04; border: 0; border-radius: 999px; cursor: pointer; transition: background 0.2s; }
     .hx-btn:hover { background: var(--orange-lt); }
     .hx-btn.ghost { background: transparent; color: var(--white); border: 1px solid var(--rule-bright); }
@@ -220,9 +220,11 @@
     .xg-nophoto i, .hx-nophoto i, .xg-mono { font: italic 400 clamp(1.6rem, 3vw, 2.4rem)/1 'Playfair Display', Georgia, serif; color: #f1e2bd; }
     .xg-nophoto::after, .hx-nophoto::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(216,189,134,.3); border-radius: 3px; }
     .xg-slot .xg-mono { font-size: 1rem; position: relative; top: -10px; }
+    .xg-five { display: inline-block; margin: 22px 0 0 !important; padding: 10px 18px; border: 1px solid rgba(216,189,134,.45); border-radius: 999px; font: 500 .9rem/1.4 'Outfit', sans-serif !important; color: var(--champ2) !important; }
+    .xg-five b { color: var(--champ); font-weight: 600; }
     /* photo cards for the Christmas breads list */
     .hx-xmas { padding: 0 !important; overflow: hidden; }
-    .hx-xmas img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .hx-xmas img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
     .hx-xmas .hx-xbody { padding: 18px 20px 20px; display: grid; gap: 10px; }
     .hx-xmas h3 { font-family: 'Playfair Display', Georgia, serif !important; font-style: italic; font-weight: 400 !important; font-size: 1.25rem !important; }
     /* Happy Holidays (Dec 2026) */
@@ -323,6 +325,7 @@
             <h2 id="pack-h">The Christmas Box</h2>
             <p>Seven Christmas breads are waiting inside. Open the box, choose any four, and we bake them fresh for the day you pick.</p>
             <div class="xg-rule" aria-hidden="true"></div>
+            <p class="xg-five" id="xgFive" hidden></p>
           </div>
 
           <div class="xg-giftwrap">
@@ -577,6 +580,17 @@
   <script src="/js/main.js?v=6"></script>
   <script src="/js/checkout.js?v=4"></script>
     <script>
+  /* 5 Days of Christmas (Dec 17-21): our server adds today's free mini to every Christmas Box order */
+  (function () {
+    var el = document.getElementById('xgFive'); if (!el) return;
+    var days = { '2026-12-17': 'Peppermint', '2026-12-18': 'Red Velvet', '2026-12-19': 'Eggnog', '2026-12-20': 'Apple Crisp Bread', '2026-12-21': 'Sweet Potato' };
+    var d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    var keys = Object.keys(days), i = keys.indexOf(d);
+    if (i > -1) el.innerHTML = '<b>5 Days of Christmas &middot; Day ' + (i + 1) + ' of 5.</b> Order a Christmas Box today and we add a free ' + days[d] + ' mini.';
+    else if (d >= '2026-12-12' && d < '2026-12-17') el.innerHTML = '<b>5 Days of Christmas starts Dec 17.</b> A different free mini with every box, each day through Dec 21.';
+    else return;
+    el.hidden = false;
+  })();
   /* Christmas Box: open the present, choose any 4. Prices are set by our server at checkout. */
   (function () {
     var sec = document.getElementById('pack'), f = document.getElementById('xmasPack'); if (!f || !sec) return;
