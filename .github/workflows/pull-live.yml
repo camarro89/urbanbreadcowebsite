@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/pull_live.py
+      - run: WITH_IMG=1 python3 tools/pull_live.py
       - run: |
           git config user.name "live-sync"
           git config user.email "live-sync@users.noreply.github.com"

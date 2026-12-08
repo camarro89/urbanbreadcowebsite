@@ -25,6 +25,10 @@ for p in sorted(pages):
         if u.netloc.replace("www.", "") != "urbanbreadco.com": continue
         path = u.path.lstrip("/")
         if re.search(r"\.(js|css|json|svg|txt|xml)$", path): assets.add(path)
+if os.environ.get("WITH_IMG"):
+    for f in ["atlas.html"]:
+        for ref in set(re.findall(r'["\'(]((?:img|images)/[^"\'()\s]+\.(?:jpg|jpeg|png|webp|svg))', open(f, encoding="utf-8", errors="ignore").read())):
+            assets.add(ref)
 for a in sorted(assets):
     try:
         b = get("/" + a)
