@@ -81,104 +81,144 @@
     @media (max-width: 520px) { .hx-breads { grid-template-columns: minmax(0, 1fr); } .hx-pack { padding: 22px 18px; } }
 
     /* ===== Christmas Box builder (Dec 2026) ===== */
-    .xb { --pine:#0f2a20; --pine2:#173d2e; --berry:#b3122e; --berry2:#d61f3c; --gold:#e8c46a; --gold2:#f6dc93; --snow:#fbf7f0;
-      position: relative; overflow: hidden; padding: 88px 0 96px; color: var(--snow);
-      background: radial-gradient(1200px 600px at 20% 0%, rgba(214,31,60,.22), transparent 60%), radial-gradient(900px 500px at 100% 100%, rgba(232,196,106,.14), transparent 60%), linear-gradient(160deg, var(--pine2), var(--pine) 60%, #0a1d16); scroll-margin-top: 90px; }
-    .xb-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .xb-wrap { position: relative; z-index: 1; }
-    .xb-head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
-    .xb-kicker { font: 600 .8rem/1 'Outfit', sans-serif; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
-    .xb-head h2 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.05; color: var(--snow); margin: 0 0 14px; letter-spacing: -.5px; }
-    .xb-head p { color: rgba(251,247,240,.82); font-size: 1.08rem; line-height: 1.6; margin: 0; }
-    .xb-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: start; }
-    /* the box */
-    .xb-stage { position: sticky; top: 100px; display: grid; justify-items: center; gap: 18px; }
-    .xb-box { position: relative; width: min(100%, 440px); aspect-ratio: 1; perspective: 1200px; }
-    .xb-tray { position: absolute; inset: 9% 4% 4%; border-radius: 18px; padding: 7%; display: grid; grid-template-columns: 1fr 1fr; gap: 6%;
-      background: linear-gradient(145deg, #c8162f, #8e0f22); box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 8px rgba(0,0,0,.12), inset 0 2px 0 rgba(255,255,255,.18); }
-    .xb-tray::before { content: ""; position: absolute; inset: 4.5%; border-radius: 12px; background: repeating-linear-gradient(45deg, #f5ead6 0 10px, #efe1c7 10px 20px); box-shadow: inset 0 6px 18px rgba(0,0,0,.25); }
-    .xb-ribbon-v, .xb-ribbon-h { position: absolute; background: linear-gradient(90deg, #c99a3a, var(--gold2) 45%, #c99a3a); z-index: 3; pointer-events: none; transition: opacity .5s; }
-    .xb-ribbon-v { left: 50%; top: 0; bottom: 0; width: 7%; transform: translateX(-50%); }
-    .xb-ribbon-h { top: 50%; left: 0; right: 0; height: 7%; transform: translateY(-50%); background: linear-gradient(180deg, #c99a3a, var(--gold2) 45%, #c99a3a); }
-    .xb-slot { position: relative; z-index: 2; border-radius: 12px; border: 2px dashed rgba(142,15,34,.35); display: grid; place-items: center; text-align: center; padding: 6px; min-height: 0;
-      color: rgba(142,15,34,.6); font: 600 .78rem/1.25 'Outfit', sans-serif; transition: border-color .3s, background .3s; }
-    .xb-slot:empty::after { content: "+"; font-size: 1.8rem; font-weight: 300; }
-    .xb-slot.full { border: 0; background: radial-gradient(circle at 50% 70%, rgba(0,0,0,.12), transparent 65%); color: #3a1a0c; animation: xbDrop .55s cubic-bezier(.2,1.4,.4,1) both; }
-    .xb-slot svg { width: 86%; height: auto; display: block; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
-    .xb-slot span { display: block; margin-top: 2px; font-size: .74rem; font-weight: 700; color: #4a1c0e; }
-    @keyframes xbDrop { from { transform: translateY(-40px) scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
-    .xb-lid { position: absolute; left: 1%; right: 1%; top: 0; height: 15%; border-radius: 14px; z-index: 4; transform-origin: 50% 100%;
-      background: linear-gradient(180deg, #dc213f, #a5112a); box-shadow: 0 10px 22px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.25);
-      transform: translateY(-40%) rotateX(62deg); opacity: .0; transition: transform .8s cubic-bezier(.3,1.3,.5,1), opacity .4s; }
-    .xb-lid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 7%; transform: translateX(-50%); background: linear-gradient(90deg, #c99a3a, var(--gold2) 45%, #c99a3a); }
-    .xb-bow { position: absolute; left: 50%; top: -38%; width: 34%; aspect-ratio: 2 / 1; transform: translateX(-50%); }
-    .xb-bow::before, .xb-bow::after { content: ""; position: absolute; top: 0; width: 50%; height: 100%; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; border: 6px solid var(--gold); background: radial-gradient(circle at 50% 50%, rgba(246,220,147,.35), transparent 70%); }
-    .xb-bow::before { left: 0; transform: rotate(-18deg); }
-    .xb-bow::after { right: 0; transform: rotate(18deg); }
-    .xb-box.closed .xb-lid { opacity: 1; transform: none; }
-    .xb-box.closed .xb-tray { animation: xbWiggle .6s .55s ease; }
-    @keyframes xbWiggle { 30% { transform: rotate(-1.5deg); } 60% { transform: rotate(1.2deg); } }
-    .xb-box.closed::after { content: "\2728"; position: absolute; right: 2%; top: -4%; font-size: 2rem; animation: xbSpark 1.4s ease-in-out infinite; }
-    @keyframes xbSpark { 50% { transform: scale(1.3) rotate(12deg); opacity: .6; } }
-    .xb-status { margin: 0; font: 600 1.05rem/1.3 'Outfit', sans-serif; color: var(--gold2); text-align: center; }
-    .xb-tag { display: grid; gap: 2px; padding: 10px 18px 10px 30px; background: var(--snow); color: #5a2a14; border-radius: 6px 14px 14px 6px; font: italic 500 .92rem/1.35 'Playfair Display', Georgia, serif; transform: rotate(-3deg); box-shadow: 0 8px 18px rgba(0,0,0,.3); position: relative; }
-    .xb-tag::before { content: ""; position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--pine); box-shadow: 0 0 0 2px var(--gold); }
-    /* the choices */
-    .xb-panel { background: rgba(251,247,240,.06); border: 1px solid rgba(232,196,106,.28); border-radius: 24px; padding: 28px; backdrop-filter: blur(6px); }
-    .xb-field { border: 0; padding: 0; margin: 0 0 26px; }
-    .xb-field legend { display: flex; align-items: center; gap: 10px; font: 700 1.05rem/1 'Syne', sans-serif; color: var(--snow); margin-bottom: 14px; }
-    .xb-step { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #2a1a05; font-size: .85rem; }
-    .xb-picks { display: grid; gap: 8px; }
-    .xb-pick, .xb-size, .xb-pills label { position: relative; display: block; }
-    .xb-pick input, .xb-size input, .xb-pills input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
-    .xb-pick-in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; background: rgba(251,247,240,.05); border: 1px solid rgba(251,247,240,.14); transition: border-color .2s, background .2s, transform .2s; }
-    .xb-pick-in b { display: block; font: 700 1rem/1.2 'Outfit', sans-serif; color: var(--snow); }
-    .xb-pick-in small { display: block; font-size: .85rem; color: rgba(251,247,240,.7); }
-    .xb-swatch { width: 38px; height: 30px; border-radius: 10px 10px 6px 6px; background: linear-gradient(180deg, var(--glaze) 0 38%, var(--loaf) 38%); box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
-    .xb-pick-in em { font: 700 .78rem/1 'Outfit', sans-serif; font-style: normal; letter-spacing: 1px; text-transform: uppercase; color: var(--gold2); border: 1px solid rgba(232,196,106,.5); border-radius: 999px; padding: 8px 12px; }
-    .xb-pick:hover .xb-pick-in { border-color: rgba(232,196,106,.55); transform: translateX(3px); }
-    .xb-pick input:checked + .xb-pick-in { background: rgba(214,31,60,.22); border-color: var(--berry2); }
-    .xb-pick input:checked + .xb-pick-in em { background: var(--berry2); border-color: var(--berry2); color: #fff; }
-    .xb-pick input:checked + .xb-pick-in em::before { content: "\2713  In box"; }
-    .xb-pick input:checked + .xb-pick-in em { font-size: 0; }
-    .xb-pick input:checked + .xb-pick-in em::before { font-size: .78rem; }
-    .xb-pick input:disabled + .xb-pick-in { opacity: .4; }
-    .xb-pick input:disabled { cursor: not-allowed; }
-    .xb-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .xb-size > span { display: grid; gap: 4px; padding: 16px; border-radius: 16px; border: 1px solid rgba(251,247,240,.16); background: rgba(251,247,240,.05); height: 100%; }
-    .xb-size b { font: 600 .95rem/1 'Outfit', sans-serif; color: rgba(251,247,240,.85); }
-    .xb-size strong { font: 800 1.9rem/1 'Syne', sans-serif; color: var(--snow); }
-    .xb-size small { font-size: .82rem; color: var(--gold2); }
-    .xb-size input:checked + span { border-color: var(--gold); background: rgba(232,196,106,.14); box-shadow: 0 0 0 1px var(--gold) inset; }
-    .xb-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .xb-pills span { display: inline-block; padding: 11px 16px; border-radius: 999px; border: 1px solid rgba(251,247,240,.2); font-size: .93rem; color: var(--snow); }
-    .xb-pills input:checked + span { background: var(--snow); color: #2a1408; border-color: var(--snow); font-weight: 600; }
-    .xb-pick input:focus-visible + .xb-pick-in, .xb-size input:focus-visible + span, .xb-pills input:focus-visible + span { outline: 2px solid var(--gold2); outline-offset: 2px; }
-    .xb-buy { display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap; }
-    .xb-qty { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; border: 1px solid rgba(251,247,240,.2); }
-    .xb-qty label { font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; color: rgba(251,247,240,.7); padding: 0 6px 0 10px; }
-    .xb-qty input { width: 44px; text-align: center; background: transparent; border: 0; color: var(--snow); font: 700 1.1rem/1 'Outfit', sans-serif; -moz-appearance: textfield; }
-    .xb-qty input::-webkit-inner-spin-button, .xb-qty input::-webkit-outer-spin-button { -webkit-appearance: none; }
-    .xb-qbtn { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(251,247,240,.12); color: var(--snow); font-size: 1.2rem; cursor: pointer; }
-    .xb-cta { flex: 1 1 220px; border: 0; border-radius: 999px; padding: 18px 26px; cursor: pointer; font: 800 1.05rem/1 'Syne', sans-serif; color: #fff;
-      background: linear-gradient(135deg, var(--berry2), #9e0f26); box-shadow: 0 12px 30px rgba(214,31,60,.45), inset 0 1px 0 rgba(255,255,255,.25); position: relative; overflow: hidden; }
-    .xb-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-100%); animation: xbShine 3.2s ease-in-out infinite; }
-    @keyframes xbShine { 60%, 100% { transform: translateX(100%); } }
-    .xb-cta:hover { filter: brightness(1.08); }
-    .xb-cta[disabled] { opacity: .55; cursor: not-allowed; }
-    .xb-err { color: #ffc2c2; margin: 12px 0 0; font-weight: 600; }
-    .xb-fine { margin: 16px 0 0; font-size: .85rem; line-height: 1.5; color: rgba(251,247,240,.65); }
-    .xb .hx-closed { margin-top: 14px; }
-    @media (max-width: 900px) {
-      .xb { padding: 64px 0 72px; }
-      .xb-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-      .xb-stage { position: relative; top: 0; }
-      .xb-box { width: min(100%, 340px); }
-      .xb-tag { display: none; }
-      .xb-panel { padding: 20px 16px; }
+    /* ===== The Christmas Box: an elegant present that opens (Dec 2026) ===== */
+    .xg { --ink:#0d0b09; --ink2:#17130f; --champ:#d8bd86; --champ2:#f1e2bd; --champ3:#a8874f; --ivory:#f6efe2; --mute:rgba(246,239,226,.62);
+      position: relative; padding: 104px 0 112px; color: var(--ivory); border-top: 1px solid var(--rule);
+      background: radial-gradient(900px 520px at 50% 18%, rgba(216,189,134,.10), transparent 70%), var(--ink); }
+    .xg-head { text-align: center; max-width: 620px; margin: 0 auto 36px; }
+    .xg-kicker { font: 500 .72rem/1 'Outfit', sans-serif; letter-spacing: 5px; text-transform: uppercase; color: var(--champ); margin: 0 0 18px; }
+    .xg-head h2 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -.5px; color: var(--ivory); margin: 0 0 16px; }
+    .xg-head p { color: var(--mute); font-size: 1.05rem; line-height: 1.7; margin: 0; font-weight: 300; }
+    .xg-rule { width: 56px; height: 1px; background: var(--champ); margin: 22px auto 0; opacity: .7; }
+
+    /* the present */
+    .xg-giftwrap { display: grid; justify-items: center; gap: 22px; transition: opacity .6s ease .5s, max-height .8s ease .6s, margin .8s ease .6s; max-height: 640px; }
+    .xg-present { position: relative; width: min(78vw, 340px); aspect-ratio: 1 / 1.02; border: 0; padding: 0; background: none; cursor: pointer; perspective: 1400px; -webkit-tap-highlight-color: transparent; }
+    .xg-present:focus-visible { outline: 1px solid var(--champ); outline-offset: 14px; border-radius: 4px; }
+    .xg-shadow { position: absolute; left: 6%; right: 6%; bottom: -5%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); filter: blur(4px); }
+    .xg-base { position: absolute; left: 7%; right: 7%; top: 30%; bottom: 0; border-radius: 3px;
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.25)), repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 5px), #1b1714;
+      box-shadow: inset 0 0 0 1px rgba(216,189,134,.16), inset 0 18px 30px -18px rgba(0,0,0,.9); overflow: hidden; }
+    .xg-glow { position: absolute; left: 7%; right: 7%; top: 22%; height: 30%; background: radial-gradient(ellipse at 50% 100%, rgba(241,226,189,.75), rgba(216,189,134,.25) 45%, transparent 72%); opacity: 0; filter: blur(6px); transition: opacity .7s ease .15s; pointer-events: none; }
+    .xg-lid { position: absolute; left: 3%; right: 3%; top: 17%; height: 16%; border-radius: 3px; transform-origin: 85% 100%; z-index: 3;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.2)), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 2px, transparent 2px 5px), #211c18;
+      box-shadow: 0 10px 18px -6px rgba(0,0,0,.8), inset 0 0 0 1px rgba(216,189,134,.2), inset 0 1px 0 rgba(255,255,255,.08);
+      transition: transform 1s cubic-bezier(.2,.9,.25,1), opacity .5s ease .55s; }
+    .xg-rib-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 11%; transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--champ3), var(--champ2) 42%, var(--champ) 58%, var(--champ3)); box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+    .xg-rib-h { position: absolute; left: 0; right: 0; top: 46%; height: 10%;
+      background: linear-gradient(180deg, var(--champ3), var(--champ2) 42%, var(--champ) 58%, var(--champ3)); box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
+    .xg-bow { position: absolute; left: 50%; top: 0; width: 56%; height: 21%; transform: translateX(-50%); z-index: 4; transition: transform 1s cubic-bezier(.2,.9,.25,1), opacity .5s ease .55s; transform-origin: 50% 100%; }
+    .xg-loop { position: absolute; bottom: 8%; width: 52%; height: 100%; border-radius: 50%; border: 10px solid transparent;
+      background: linear-gradient(#1b1714, #1b1714) padding-box, linear-gradient(135deg, var(--champ2), var(--champ3) 55%, var(--champ)) border-box; }
+    .xg-loop.l { left: 2%; transform: rotate(-16deg); border-radius: 60% 40% 40% 60% / 60% 50% 50% 40%; }
+    .xg-loop.r { right: 2%; transform: rotate(16deg); border-radius: 40% 60% 60% 40% / 50% 60% 40% 50%; }
+    .xg-knot { position: absolute; left: 50%; bottom: 0; width: 18%; height: 46%; transform: translateX(-50%); border-radius: 30%; background: linear-gradient(135deg, var(--champ2), var(--champ3)); box-shadow: 0 3px 6px rgba(0,0,0,.4); }
+    .xg-tail { position: absolute; top: 33%; width: 8%; height: 22%; background: linear-gradient(90deg, var(--champ3), var(--champ2)); z-index: 2; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
+    .xg-tail.l { left: 39%; transform: rotate(14deg); } .xg-tail.r { right: 39%; transform: rotate(-14deg); }
+    .xg-tag { position: absolute; right: -4%; top: 46%; z-index: 5; width: 38%; padding: 10px 10px 10px 16px; background: var(--ivory); color: #2a2018; border-radius: 2px 10px 10px 2px;
+      font: italic 400 .86rem/1.25 'Playfair Display', Georgia, serif; text-align: left; transform: rotate(7deg); transform-origin: 0 50%; box-shadow: 0 10px 20px rgba(0,0,0,.45); transition: transform .5s ease, opacity .4s ease; }
+    .xg-tag::before { content: ""; position: absolute; left: 6px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--ink); }
+    .xg-tag small { display: block; font: 500 .58rem/1.4 'Outfit', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #8a7357; font-style: normal; }
+    .xg-present:hover .xg-lid { transform: translateY(-5px); }
+    .xg-present:hover .xg-bow { transform: translateX(-50%) translateY(-5px); }
+    .xg-present:hover .xg-tag { transform: rotate(10deg); }
+    .xg-open-hint { font: 500 .74rem/1 'Outfit', sans-serif; letter-spacing: 4px; text-transform: uppercase; color: var(--champ); background: none; border: 1px solid rgba(216,189,134,.4); padding: 14px 26px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
+    .xg-open-hint:hover { background: var(--champ); color: var(--ink); }
+    .xg.opening .xg-lid { transform: translate(18%, -120%) rotate(16deg); opacity: 0; }
+    .xg.opening .xg-bow { transform: translateX(-10%) translateY(-260%) rotate(24deg); opacity: 0; }
+    .xg.opening .xg-tag { opacity: 0; transform: rotate(30deg) translateY(20px); }
+    .xg.opening .xg-glow { opacity: 1; }
+    .xg.opening .xg-open-hint { opacity: 0; }
+    .xg.open .xg-giftwrap { opacity: 0; max-height: 0; margin: 0; pointer-events: none; overflow: hidden; }
+
+    /* inside the box */
+    .xg-inside { display: none; }
+    .xg.open .xg-inside, .xg.opening .xg-inside { display: block; }
+    .xg-intro { text-align: center; margin: 0 0 28px; color: var(--mute); font-size: .98rem; }
+    .xg-intro b { color: var(--champ2); font-weight: 500; }
+    .xg-breads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; border: 0; }
+    .xg-breads legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .xg-card { position: relative; display: block; cursor: pointer; opacity: 0; transform: translateY(26px) scale(.97); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.9,.25,1); transition-delay: calc(var(--i) * 90ms + 350ms); }
+    .xg.open .xg-card, .xg.opening .xg-card { opacity: 1; transform: none; }
+    .xg-card input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 2; }
+    .xg-card-in { display: block; height: 100%; background: var(--ink2); border: 1px solid rgba(216,189,134,.14); border-radius: 4px; overflow: hidden; transition: border-color .25s, transform .3s ease, box-shadow .3s; }
+    .xg-photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #221c17; }
+    .xg-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+    .xg-card:hover .xg-photo img { transform: scale(1.05); }
+    .xg-card:hover .xg-card-in { border-color: rgba(216,189,134,.4); }
+    .xg-txt { display: block; padding: 14px 16px 16px; }
+    .xg-txt b { display: block; font: italic 400 1.18rem/1.15 'Playfair Display', Georgia, serif; color: var(--ivory); }
+    .xg-txt small { display: block; margin-top: 4px; font: 300 .86rem/1.35 'Outfit', sans-serif; color: var(--mute); }
+    .xg-mark { position: absolute; top: 10px; right: 10px; z-index: 1; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      font: 600 .8rem/1 'Outfit', sans-serif; color: var(--ivory); background: rgba(13,11,9,.55); border: 1px solid rgba(246,239,226,.55); backdrop-filter: blur(4px); transition: background .25s, color .25s, border-color .25s; }
+    .xg-mark::before { content: "+"; font-size: 1.05rem; font-weight: 300; }
+    .xg-card input:checked ~ .xg-card-in { border-color: var(--champ); box-shadow: 0 0 0 1px var(--champ), 0 18px 40px -18px rgba(216,189,134,.45); }
+    .xg-card input:checked ~ .xg-card-in .xg-mark { background: var(--champ); color: var(--ink); border-color: var(--champ); }
+    .xg-card input:checked ~ .xg-card-in .xg-mark::before { content: attr(data-n); font-size: .82rem; font-weight: 700; }
+    .xg-card input:disabled ~ .xg-card-in { opacity: .42; }
+    .xg-card input:disabled { cursor: not-allowed; }
+    .xg-card input:focus-visible ~ .xg-card-in { outline: 2px solid var(--champ2); outline-offset: 3px; }
+
+    /* your box + order */
+    .xg-order { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; margin-top: 48px; padding-top: 44px; border-top: 1px solid rgba(216,189,134,.18);
+      opacity: 0; transform: translateY(20px); transition: opacity .7s ease 1s, transform .8s ease 1s; }
+    .xg.open .xg-order { opacity: 1; transform: none; }
+    .xg-h3 { font: 500 .72rem/1 'Outfit', sans-serif !important; letter-spacing: 4px; text-transform: uppercase; color: var(--champ) !important; margin: 0 0 18px !important; }
+    .xg-tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 14px; background: #15110e; border: 1px solid rgba(216,189,134,.22); border-radius: 4px; position: relative; }
+    .xg-slot { aspect-ratio: 3 / 4; border: 1px dashed rgba(216,189,134,.3); border-radius: 3px; display: grid; place-items: center; overflow: hidden; position: relative; color: rgba(216,189,134,.45); font: 300 1.3rem/1 'Outfit', sans-serif; }
+    .xg-slot:empty::after { content: attr(data-n); font: italic 400 1.4rem/1 'Playfair Display', Georgia, serif; }
+    .xg-slot.full { border: 0; animation: xgIn .55s cubic-bezier(.2,.9,.25,1); }
+    .xg-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .xg-slot span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 6px 6px; font: 500 .7rem/1.2 'Outfit', sans-serif; color: #fff; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.8)); }
+    @keyframes xgIn { from { opacity: 0; transform: translateY(-14px) scale(.94); } to { opacity: 1; transform: none; } }
+    .xg-status { margin: 14px 0 0 !important; font: italic 400 1.05rem/1.4 'Playfair Display', Georgia, serif !important; color: var(--ivory) !important; }
+    .xg-field { border: 0; padding: 0; margin: 0 0 22px; }
+    .xg-field legend { font: 500 .72rem/1 'Outfit', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+    .xg-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .xg-opt { position: relative; display: block; }
+    .xg-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .xg-opt > span { display: block; padding: 14px 16px; border: 1px solid rgba(246,239,226,.16); border-radius: 4px; transition: border-color .2s, background .2s; }
+    .xg-opt b { display: block; font: 500 .95rem/1.2 'Outfit', sans-serif; color: var(--ivory); }
+    .xg-opt strong { display: block; margin-top: 6px; font: 400 1.7rem/1 'Playfair Display', Georgia, serif; color: var(--ivory); }
+    .xg-opt small { display: block; margin-top: 6px; font-size: .8rem; color: var(--mute); }
+    .xg-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .xg-pills .xg-opt > span { padding: 10px 16px; border-radius: 999px; font-size: .92rem; color: var(--ivory); }
+    .xg-opt input:checked + span { border-color: var(--champ); background: rgba(216,189,134,.1); }
+    .xg-opt input:focus-visible + span { outline: 2px solid var(--champ2); outline-offset: 2px; }
+    .xg-buy { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+    .xg-qty { display: flex; align-items: center; gap: 4px; border: 1px solid rgba(246,239,226,.16); border-radius: 999px; padding: 4px; }
+    .xg-qty label { font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--mute); padding: 0 6px 0 12px; }
+    .xg-qty input { width: 38px; text-align: center; background: transparent; border: 0; color: var(--ivory); font: 500 1.05rem/1 'Outfit', sans-serif; -moz-appearance: textfield; }
+    .xg-qty input::-webkit-outer-spin-button, .xg-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .xg-qbtn { width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(246,239,226,.08); color: var(--ivory); font-size: 1.1rem; cursor: pointer; }
+    .xg-cta { flex: 1 1 220px; border: 0; cursor: pointer; padding: 18px 26px; border-radius: 999px; font: 600 .8rem/1 'Outfit', sans-serif; letter-spacing: 3px; text-transform: uppercase; color: var(--ink);
+      background: linear-gradient(135deg, var(--champ2), var(--champ) 55%, #c2a066); box-shadow: 0 14px 30px -14px rgba(216,189,134,.7); transition: filter .2s; }
+    .xg-cta:hover { filter: brightness(1.06); }
+    .xg-cta[disabled] { opacity: .5; cursor: not-allowed; }
+    .xg-err { color: #f1c7b8 !important; margin: 12px 0 0 !important; }
+    .xg-fine { margin: 18px 0 0 !important; font-size: .84rem !important; line-height: 1.6 !important; color: rgba(246,239,226,.5) !important; }
+    .xg .hx-closed { margin-top: 14px; }
+    .xg-skip { display: block; margin: 18px auto 0; background: none; border: 0; color: var(--mute); font: 300 .9rem/1 'Outfit', sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .xg.open .xg-skip { display: none; }
+    @media (max-width: 1000px) { .xg-breads { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 860px) {
+      .xg { padding: 72px 0 80px; }
+      .xg-breads { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .xg-order { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .xg-txt { padding: 10px 12px 12px; } .xg-txt b { font-size: 1.02rem; } .xg-txt small { font-size: .78rem; }
     }
-    @media (max-width: 480px) { .xb-sizes { grid-template-columns: minmax(0, 1fr); } }
-    @media (prefers-reduced-motion: reduce) { .xb-slot.full, .xb-box.closed .xb-tray, .xb-cta::after, .xb-box.closed::after { animation: none; } .xb-lid { transition: none; } }
+    @media (max-width: 420px) { .xg-sizes { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) {
+      .xg-lid, .xg-bow, .xg-tag, .xg-card, .xg-order, .xg-giftwrap, .xg-glow { transition: none !important; }
+      .xg-slot.full { animation: none; }
+    }
+
+    /* photo cards for the Christmas breads list */
+    .hx-xmas { padding: 0 !important; overflow: hidden; }
+    .hx-xmas img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .hx-xmas .hx-xbody { padding: 18px 20px 20px; display: grid; gap: 10px; }
+    .hx-xmas h3 { font-family: 'Playfair Display', Georgia, serif !important; font-style: italic; font-weight: 400 !important; font-size: 1.25rem !important; }
     /* Happy Holidays (Dec 2026) */
     .hx-breads-6 { grid-template-columns: repeat(3, 1fr); }
     .hx-xmas { display: grid; gap: 10px; align-content: start; }
@@ -257,108 +297,121 @@
 
   <main id="main-content" tabindex="-1">
     <div class="hx">
-      <section class="hx-hero hx-snowy">
-        <canvas class="hx-snow" aria-hidden="true"></canvas>
+      <section class="hx-hero">
         <div class="hx-wrap hx-hero-grid">
           <div>
             <p class="hx-eyebrow">Happy Holidays &middot; Christmas 2026 pre-order</p>
             <h1>The Christmas Box</h1>
-            <p class="hx-lead">Pick any four of our seven Christmas breads: gingerbread, peppermint, eggnog, red velvet, sweet potato, caramel apple and pumpkin. Baked fresh for the day you choose, in minis or full loaves.</p>
+            <p class="hx-lead">Pick any four of our seven Christmas breads: gingerbread, peppermint, eggnog, red velvet, sweet potato, apple crisp bread with homemade caramel and pumpkin. Baked fresh for the day you choose, in minis or full loaves.</p>
             <span class="hx-deadline">Only 50 boxes &middot; Order by 6pm Monday, Dec 21 &middot; Ready Wed, Dec 23 or Thu, Dec 24</span><br>
-            <a href="#pack" class="hx-btn">Build your Christmas Box</a> <a href="#gifts" class="hx-btn ghost">Give bread as a gift</a>
+            <a href="#pack" class="hx-btn">Open the Christmas Box</a> <a href="#gifts" class="hx-btn ghost">Give bread as a gift</a>
           </div>
-          <img src="img/holiday/gift-box.jpg" alt="A holiday gift box packed with Urban Bread Co treats" width="900" height="900">
+          <img src="img/breads/peppermint.jpg" alt="Peppermint bread with peppermint glaze and crushed candy cane" width="1200" height="900">
         </div>
       </section>
 
-      <section class="xb" id="pack" aria-labelledby="pack-h">
-        <canvas class="xb-snow" aria-hidden="true"></canvas>
-        <div class="hx-wrap xb-wrap">
-          <div class="xb-head">
-            <p class="xb-kicker">&#10052; Happy Holidays &#10052;</p>
-            <h2 id="pack-h">Build your Christmas Box</h2>
-            <p>Pick any 4 of our 7 Christmas breads. We bake them fresh, tuck them into a holiday box and tie it with a bow.</p>
+      <section class="xg" id="pack" aria-labelledby="pack-h">
+        <div class="hx-wrap">
+          <div class="xg-head">
+            <p class="xg-kicker">Happy Holidays &middot; Christmas 2026</p>
+            <h2 id="pack-h">The Christmas Box</h2>
+            <p>Seven Christmas breads are waiting inside. Open the box, choose any four, and we bake them fresh for the day you pick.</p>
+            <div class="xg-rule" aria-hidden="true"></div>
           </div>
-          <form class="xb-grid" id="xmasPack" novalidate>
-            <div class="xb-stage" aria-live="polite">
-              <div class="xb-box" id="xbBox">
-                <div class="xb-lid" aria-hidden="true"><i class="xb-bow"></i></div>
-                <div class="xb-tray">
-                  <div class="xb-slot" data-slot="0"></div><div class="xb-slot" data-slot="1"></div>
-                  <div class="xb-slot" data-slot="2"></div><div class="xb-slot" data-slot="3"></div>
-                  <i class="xb-ribbon-v" aria-hidden="true"></i><i class="xb-ribbon-h" aria-hidden="true"></i>
+
+          <div class="xg-giftwrap">
+            <button type="button" class="xg-present" id="xgOpen" aria-controls="xmasPack" aria-expanded="false" aria-label="Open the Christmas Box to see the breads inside">
+              <span class="xg-shadow" aria-hidden="true"></span>
+              <span class="xg-base" aria-hidden="true"><span class="xg-rib-v"></span><span class="xg-rib-h"></span></span>
+              <span class="xg-glow" aria-hidden="true"></span>
+              <span class="xg-tail l" aria-hidden="true"></span><span class="xg-tail r" aria-hidden="true"></span>
+              <span class="xg-lid" aria-hidden="true"><span class="xg-rib-v"></span></span>
+              <span class="xg-bow" aria-hidden="true"><span class="xg-loop l"></span><span class="xg-loop r"></span><span class="xg-knot"></span></span>
+              <span class="xg-tag" aria-hidden="true"><small>For you</small>Seven breads inside</span>
+            </button>
+            <button type="button" class="xg-open-hint" id="xgOpen2" aria-controls="xmasPack">Open the box</button>
+          </div>
+
+          <form class="xg-inside" id="xmasPack" novalidate>
+            <p class="xg-intro">Choose <b>any four</b>. 4 minis $34.99 &middot; 4 full loaves $79.99</p>
+            <fieldset class="xg-breads">
+              <legend>Pick 4 breads</legend>
+                <label class="xg-card" style="--i:0">
+                  <input type="checkbox" name="bread" value="gingerbread" data-name="Gingerbread" data-sub="with Vanilla Cream" data-img="images/2026/03/20250926_061539-scaled-web.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="images/2026/03/20250926_061539-scaled-web.jpg" alt="Gingerbread loaf with vanilla cream" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <span class="xg-txt"><b>Gingerbread</b><small>with Vanilla Cream</small></span></span>
+                </label>
+                <label class="xg-card" style="--i:1">
+                  <input type="checkbox" name="bread" value="peppermint" data-name="Peppermint" data-sub="with Peppermint Glaze" data-img="img/breads/peppermint.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="img/breads/peppermint.jpg" alt="Peppermint bread with glaze and crushed candy cane" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <span class="xg-txt"><b>Peppermint</b><small>with Peppermint Glaze</small></span></span>
+                </label>
+                <label class="xg-card" style="--i:2">
+                  <input type="checkbox" name="bread" value="eggnog" data-name="Eggnog" data-sub="with Eggnog Glaze" data-img="img/breads/eggnog.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="img/breads/eggnog.jpg" alt="Eggnog bread with eggnog glaze" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <span class="xg-txt"><b>Eggnog</b><small>with Eggnog Glaze</small></span></span>
+                </label>
+                <label class="xg-card" style="--i:3">
+                  <input type="checkbox" name="bread" value="redvelvet" data-name="Red Velvet" data-sub="with White Chocolate Cream" data-img="images/2026/03/IMG_0029-scaled-web.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="images/2026/03/IMG_0029-scaled-web.jpg" alt="Red velvet loaf with white chocolate cream" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <span class="xg-txt"><b>Red Velvet</b><small>with White Chocolate Cream</small></span></span>
+                </label>
+                <label class="xg-card" style="--i:4">
+                  <input type="checkbox" name="bread" value="sweetpotato" data-name="Sweet Potato" data-sub="with Brown Sugar Vanilla Glaze" data-img="images/2026/03/IMG_0032-scaled-web.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="images/2026/03/IMG_0032-scaled-web.jpg" alt="Sweet potato bread with brown sugar vanilla glaze" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <span class="xg-txt"><b>Sweet Potato</b><small>with Brown Sugar Vanilla Glaze</small></span></span>
+                </label>
+                <label class="xg-card" style="--i:5">
+                  <input type="checkbox" name="bread" value="caramelapple" data-name="Apple Crisp Bread" data-sub="with Homemade Caramel" data-img="images/2025/06/processed-50F7D6A9-3666-46CE-889C-FC14CD606566-web.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="images/2025/06/processed-50F7D6A9-3666-46CE-889C-FC14CD606566-web.jpg" alt="Apple crisp bread with homemade caramel" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <span class="xg-txt"><b>Apple Crisp Bread</b><small>with Homemade Caramel</small></span></span>
+                </label>
+                <label class="xg-card" style="--i:6">
+                  <input type="checkbox" name="bread" value="pumpkin" data-name="Pumpkin" data-sub="with White Chocolate Cream" data-img="images/2025/06/processed-B3F85E79-F8A3-489F-88DD-39F2EBBF0B5E-web.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="images/2025/06/processed-B3F85E79-F8A3-489F-88DD-39F2EBBF0B5E-web.jpg" alt="Pumpkin bread with white chocolate cream" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <span class="xg-txt"><b>Pumpkin</b><small>with White Chocolate Cream</small></span></span>
+                </label>
+            </fieldset>
+
+            <div class="xg-order">
+              <div>
+                <h3 class="xg-h3">Your box</h3>
+                <div class="xg-tray" id="xbBox" aria-hidden="true">
+                  <div class="xg-slot" data-n="1"></div><div class="xg-slot" data-n="2"></div><div class="xg-slot" data-n="3"></div><div class="xg-slot" data-n="4"></div>
                 </div>
+                <p class="xg-status" id="pickCount" aria-live="polite">Choose four breads to fill your box.</p>
               </div>
-              <p class="xb-status" id="pickCount">Your box is empty. Pick 4 breads.</p>
-              <div class="xb-tag" aria-hidden="true"><span>To: someone you love</span><span>From: Urban Bread Co</span></div>
-            </div>
-
-            <div class="xb-panel">
-              <fieldset class="xb-field">
-                <legend><span class="xb-step">1</span> Pick 4 breads</legend>
-                <div class="xb-picks">
-                <label class="xb-pick" style="--loaf:#7a4a22;--glaze:#f3e6cc">
-                  <input type="checkbox" name="bread" value="gingerbread" data-name="Gingerbread" data-sub="with Vanilla Cream" data-top="dots">
-                  <span class="xb-pick-in"><i class="xb-swatch" aria-hidden="true"></i><span><b>Gingerbread</b><small>with Vanilla Cream</small></span><em aria-hidden="true">Add</em></span>
-                </label>
-                <label class="xb-pick" style="--loaf:#ead9c3;--glaze:#ffffff">
-                  <input type="checkbox" name="bread" value="peppermint" data-name="Peppermint" data-sub="with Peppermint Glaze" data-top="stripes">
-                  <span class="xb-pick-in"><i class="xb-swatch" aria-hidden="true"></i><span><b>Peppermint</b><small>with Peppermint Glaze</small></span><em aria-hidden="true">Add</em></span>
-                </label>
-                <label class="xb-pick" style="--loaf:#e3bd78;--glaze:#fff4d8">
-                  <input type="checkbox" name="bread" value="eggnog" data-name="Eggnog" data-sub="with Eggnog Glaze" data-top="nutmeg">
-                  <span class="xb-pick-in"><i class="xb-swatch" aria-hidden="true"></i><span><b>Eggnog</b><small>with Eggnog Glaze</small></span><em aria-hidden="true">Add</em></span>
-                </label>
-                <label class="xb-pick" style="--loaf:#8e1622;--glaze:#f8f1e4">
-                  <input type="checkbox" name="bread" value="redvelvet" data-name="Red Velvet" data-sub="with White Chocolate Cream" data-top="none">
-                  <span class="xb-pick-in"><i class="xb-swatch" aria-hidden="true"></i><span><b>Red Velvet</b><small>with White Chocolate Cream</small></span><em aria-hidden="true">Add</em></span>
-                </label>
-                <label class="xb-pick" style="--loaf:#c46a30;--glaze:#f2dcad">
-                  <input type="checkbox" name="bread" value="sweetpotato" data-name="Sweet Potato" data-sub="with Brown Sugar Vanilla Glaze" data-top="sugar">
-                  <span class="xb-pick-in"><i class="xb-swatch" aria-hidden="true"></i><span><b>Sweet Potato</b><small>with Brown Sugar Vanilla Glaze</small></span><em aria-hidden="true">Add</em></span>
-                </label>
-                <label class="xb-pick" style="--loaf:#b48650;--glaze:#a85a18">
-                  <input type="checkbox" name="bread" value="caramelapple" data-name="Caramel Apple" data-sub="with Homemade Caramel" data-top="none">
-                  <span class="xb-pick-in"><i class="xb-swatch" aria-hidden="true"></i><span><b>Caramel Apple</b><small>with Homemade Caramel</small></span><em aria-hidden="true">Add</em></span>
-                </label>
-                <label class="xb-pick" style="--loaf:#d2782a;--glaze:#fbf3e6">
-                  <input type="checkbox" name="bread" value="pumpkin" data-name="Pumpkin" data-sub="with White Chocolate Cream" data-top="none">
-                  <span class="xb-pick-in"><i class="xb-swatch" aria-hidden="true"></i><span><b>Pumpkin</b><small>with White Chocolate Cream</small></span><em aria-hidden="true">Add</em></span>
-                </label>
+              <div>
+                <fieldset class="xg-field">
+                  <legend>Size</legend>
+                  <div class="xg-sizes">
+                    <label class="xg-opt"><input type="radio" name="size" value="mini" checked><span><b>4 minis</b><strong>$34.99</strong><small>Save $5.01 &middot; a dessert board</small></span></label>
+                    <label class="xg-opt"><input type="radio" name="size" value="full"><span><b>4 full loaves</b><strong>$79.99</strong><small>Save $12.01 &middot; the whole family</small></span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="xg-field">
+                  <legend>When and how</legend>
+                  <div class="xg-pills">
+                    <label class="xg-opt"><input type="radio" name="day" value="Wed Dec 23" checked><span>Wed, Dec 23</span></label>
+                    <label class="xg-opt"><input type="radio" name="day" value="Thu Dec 24"><span>Thu, Dec 24 &middot; Christmas Eve</span></label>
+                  </div>
+                  <div class="xg-pills">
+                    <label class="xg-opt"><input type="radio" name="how" value="pickup" checked><span>Pickup in Thornton &middot; free</span></label>
+                    <label class="xg-opt"><input type="radio" name="how" value="delivery"><span>Delivery &middot; $12</span></label>
+                  </div>
+                </fieldset>
+                <div class="xg-buy">
+                  <div class="xg-qty"><label for="qty-xmas">Boxes</label>
+                    <button type="button" class="xg-qbtn" data-q="-1" aria-label="One fewer box">&minus;</button>
+                    <input id="qty-xmas" name="qty" type="number" min="1" max="10" value="1" inputmode="numeric">
+                    <button type="button" class="xg-qbtn" data-q="1" aria-label="One more box">+</button>
+                  </div>
+                  <button type="submit" class="xg-cta"><span id="packCta">Choose 4 breads &middot; $34.99</span></button>
                 </div>
-              </fieldset>
-
-              <fieldset class="xb-field">
-                <legend><span class="xb-step">2</span> Choose the size</legend>
-                <div class="xb-sizes">
-                  <label class="xb-size"><input type="radio" name="size" value="mini" checked><span><b>4 minis</b><strong>$34.99</strong><small>Save $5.01 &middot; perfect for a dessert board</small></span></label>
-                  <label class="xb-size"><input type="radio" name="size" value="full"><span><b>4 full loaves</b><strong>$79.99</strong><small>Save $12.01 &middot; feeds the whole family</small></span></label>
-                </div>
-              </fieldset>
-
-              <fieldset class="xb-field">
-                <legend><span class="xb-step">3</span> When and how</legend>
-                <div class="xb-pills">
-                  <label><input type="radio" name="day" value="Wed Dec 23" checked><span>Wed, Dec 23</span></label>
-                  <label><input type="radio" name="day" value="Thu Dec 24"><span>Thu, Dec 24 &middot; Christmas Eve</span></label>
-                </div>
-                <div class="xb-pills">
-                  <label><input type="radio" name="how" value="pickup" checked><span>Pickup in Thornton &middot; free</span></label>
-                  <label><input type="radio" name="how" value="delivery"><span>Delivery &middot; $12</span></label>
-                </div>
-              </fieldset>
-
-              <div class="xb-buy">
-                <div class="xb-qty"><label for="qty-xmas">Boxes</label>
-                  <button type="button" class="xb-qbtn" data-q="-1" aria-label="One fewer box">&minus;</button>
-                  <input id="qty-xmas" name="qty" type="number" min="1" max="10" value="1" inputmode="numeric">
-                  <button type="button" class="xb-qbtn" data-q="1" aria-label="One more box">+</button>
-                </div>
-                <button type="submit" class="xb-cta"><span id="packCta">Wrap it up &middot; $34.99</span></button>
+                <p class="xg-err" id="pickErr" role="alert" hidden>Choose 4 breads to fill your box.</p>
+                <div class="hx-closed" id="hx-closed" role="status"></div>
+                <p class="xg-fine">Only 50 boxes &middot; order by 6pm Monday, Dec 21. Prices before Thornton sales tax. Delivery is $12 to the north metro and Denver. You pay on our secure payment page.</p>
               </div>
-              <p class="xb-err" id="pickErr" role="alert" hidden>Pick 4 breads to fill your box.</p>
-              <div class="hx-closed" id="hx-closed" role="status"></div>
-              <p class="xb-fine">Only 50 boxes &middot; order by 6pm Monday, Dec 21. Prices before Thornton sales tax. Delivery is $12 to the north metro and Denver. You pay on our secure payment page.</p>
             </div>
           </form>
         </div>
@@ -370,32 +423,39 @@
           <p>Want just one, or more than four? Every Christmas bread is also on the menu: $10 a mini, $23 a full loaf.</p>
           <div class="hx-breads hx-breads-6">
           <div class="hx-bread hx-xmas">
-            <h3>Gingerbread with Vanilla Cream</h3><p>Molasses, ginger and warm spice under a soft vanilla cream.</p>
-            <div class="hx-buy"><button type="button" class="hx-add" data-id="44" data-name="Gingerbread with Vanilla Glaze" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="44" data-name="Gingerbread with Vanilla Glaze" data-size="full" data-price="23">Full $23</button></div>
+            <img src="images/2026/03/20250926_061539-scaled-web.jpg" alt="Gingerbread loaf with vanilla cream" loading="lazy" width="600" height="450">
+            <div class="hx-xbody"><h3>Gingerbread with Vanilla Cream</h3><p>Molasses, ginger and warm spice under a soft vanilla cream.</p>
+            <div class="hx-buy"><button type="button" class="hx-add" data-id="44" data-name="Gingerbread with Vanilla Glaze" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="44" data-name="Gingerbread with Vanilla Glaze" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <h3>Peppermint Bread with Peppermint Glaze</h3><p>Cool peppermint and crushed candy cane under a peppermint glaze.</p>
-            <div class="hx-buy"><button type="button" class="hx-add" data-id="60" data-name="Peppermint Candy Cane Bread" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="60" data-name="Peppermint Candy Cane Bread" data-size="full" data-price="23">Full $23</button></div>
+            <img src="img/breads/peppermint.jpg" alt="Peppermint bread with glaze and crushed candy cane" loading="lazy" width="600" height="450">
+            <div class="hx-xbody"><h3>Peppermint with Peppermint Glaze</h3><p>Cool peppermint and crushed candy cane under a peppermint glaze.</p>
+            <div class="hx-buy"><button type="button" class="hx-add" data-id="60" data-name="Peppermint Candy Cane Bread" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="60" data-name="Peppermint Candy Cane Bread" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <h3>Eggnog Bread</h3><p>Nutmeg-kissed eggnog loaf with an eggnog glaze. Christmas morning in a slice.</p>
-            <div class="hx-buy"><button type="button" class="hx-add" data-id="45" data-name="Eggnog Bread" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="45" data-name="Eggnog Bread" data-size="full" data-price="23">Full $23</button></div>
+            <img src="img/breads/eggnog.jpg" alt="Eggnog bread with eggnog glaze" loading="lazy" width="600" height="450">
+            <div class="hx-xbody"><h3>Eggnog with Eggnog Glaze</h3><p>Nutmeg-kissed eggnog loaf with an eggnog glaze. Christmas morning in a slice.</p>
+            <div class="hx-buy"><button type="button" class="hx-add" data-id="45" data-name="Eggnog Bread" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="45" data-name="Eggnog Bread" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <h3>Red Velvet with White Chocolate Cream</h3><p>Classic red velvet with white chocolate cream. Made for the holiday table.</p>
-            <div class="hx-buy"><button type="button" class="hx-add" data-id="48" data-name="Red Velvet Bread" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="48" data-name="Red Velvet Bread" data-size="full" data-price="23">Full $23</button></div>
+            <img src="images/2026/03/IMG_0029-scaled-web.jpg" alt="Red velvet loaf with white chocolate cream" loading="lazy" width="600" height="450">
+            <div class="hx-xbody"><h3>Red Velvet with White Chocolate Cream</h3><p>Classic red velvet with white chocolate cream. Made for the holiday table.</p>
+            <div class="hx-buy"><button type="button" class="hx-add" data-id="48" data-name="Red Velvet Bread" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="48" data-name="Red Velvet Bread" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <h3>Sweet Potato with Brown Sugar Vanilla Glaze</h3><p>Roasted sweet potato and warm spice with a brown sugar vanilla glaze.</p>
-            <div class="hx-buy"><button type="button" class="hx-add" data-id="46" data-name="Sweet Potato Bread with Brown Sugar Vanilla Glaze" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="46" data-name="Sweet Potato Bread with Brown Sugar Vanilla Glaze" data-size="full" data-price="23">Full $23</button></div>
+            <img src="images/2026/03/IMG_0032-scaled-web.jpg" alt="Sweet potato bread with brown sugar vanilla glaze" loading="lazy" width="600" height="450">
+            <div class="hx-xbody"><h3>Sweet Potato with Brown Sugar Vanilla Glaze</h3><p>Roasted sweet potato and warm spice with a brown sugar vanilla glaze.</p>
+            <div class="hx-buy"><button type="button" class="hx-add" data-id="46" data-name="Sweet Potato Bread with Brown Sugar Vanilla Glaze" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="46" data-name="Sweet Potato Bread with Brown Sugar Vanilla Glaze" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <h3>Caramel Apple with Homemade Caramel</h3><p>Spiced apple loaf finished with our homemade caramel.</p>
-            <div class="hx-buy"><button type="button" class="hx-add" data-id="19" data-name="Apple Crisp Bread With Caramel Glaze" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="19" data-name="Apple Crisp Bread With Caramel Glaze" data-size="full" data-price="23">Full $23</button></div>
+            <img src="images/2025/06/processed-50F7D6A9-3666-46CE-889C-FC14CD606566-web.jpg" alt="Apple crisp bread with homemade caramel" loading="lazy" width="600" height="450">
+            <div class="hx-xbody"><h3>Apple Crisp Bread with Homemade Caramel</h3><p>Spiced apple loaf with a crisp crumb, finished with our homemade caramel.</p>
+            <div class="hx-buy"><button type="button" class="hx-add" data-id="19" data-name="Apple Crisp Bread with Homemade Caramel" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="19" data-name="Apple Crisp Bread with Homemade Caramel" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <h3>Pumpkin with White Chocolate Cream</h3><p>Soft pumpkin loaf, warm spice, white chocolate cream on top.</p>
-            <div class="hx-buy"><button type="button" class="hx-add" data-id="43" data-name="Pumpkin Spice Bread with White Chocolate Cream" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="43" data-name="Pumpkin Spice Bread with White Chocolate Cream" data-size="full" data-price="23">Full $23</button></div>
+            <img src="images/2025/06/processed-B3F85E79-F8A3-489F-88DD-39F2EBBF0B5E-web.jpg" alt="Pumpkin bread with white chocolate cream" loading="lazy" width="600" height="450">
+            <div class="hx-xbody"><h3>Pumpkin with White Chocolate Cream</h3><p>Soft pumpkin loaf, warm spice, white chocolate cream on top.</p>
+            <div class="hx-buy"><button type="button" class="hx-add" data-id="43" data-name="Pumpkin Spice Bread with White Chocolate Cream" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="43" data-name="Pumpkin Spice Bread with White Chocolate Cream" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           </div>
         </div>
@@ -445,7 +505,7 @@
           <dl class="hx-faq">
           <dt>When is the last day to order a Christmas Box?</dt><dd>Monday, December 21 at 6pm. We bake every pack fresh for its day, so pre-orders close then.</dd>
           <dt>When can I pick up or get delivery?</dt><dd>Choose Wednesday, December 23 or Thursday, December 24 (Christmas Eve) when you order. We text you when your pack is ready.</dd>
-          <dt>Which breads can I pick?</dt><dd>Any 4 of the 7: Gingerbread with Vanilla Cream, Peppermint, Eggnog, Red Velvet with White Chocolate Cream, Sweet Potato with Brown Sugar Vanilla Glaze, Caramel Apple with Homemade Caramel, and Pumpkin with White Chocolate Cream.</dd>
+          <dt>Which breads can I pick?</dt><dd>Any 4 of the 7: Gingerbread with Vanilla Cream, Peppermint, Eggnog, Red Velvet with White Chocolate Cream, Sweet Potato with Brown Sugar Vanilla Glaze, Apple Crisp Bread with Homemade Caramel, and Pumpkin with White Chocolate Cream.</dd>
           <dt>Do you deliver?</dt><dd>Yes. Pickup in Thornton is free. Delivery is a flat $12 to Thornton, Northglenn, Westminster, Broomfield, Brighton, Federal Heights, Commerce City and Denver.</dd>
           <dt>How many packs are there?</dt><dd>We are baking 50 Christmas Boxs this year, minis and full loaves together. When they are gone, pre-orders close early.</dd>
           <dt>How do I keep the bread fresh until Christmas?</dt><dd>Leave it wrapped on the counter. Breads with a cream topping, like the red velvet and pumpkin, go in the fridge. Take them out about 30 minutes before serving. <a href="tips">More tips</a>.</dd>
@@ -511,37 +571,49 @@
   <script src="/js/main.js?v=6"></script>
   <script src="/js/checkout.js?v=4"></script>
     <script>
-  /* Christmas Box: pick any 4, watch them land in the box. Prices are set by our server at checkout. */
+  /* Christmas Box: open the present, choose any 4. Prices are set by our server at checkout. */
   (function () {
-    var f = document.getElementById('xmasPack'); if (!f) return;
+    var sec = document.getElementById('pack'), f = document.getElementById('xmasPack'); if (!f || !sec) return;
     var CUTOFF = new Date('2026-12-21T18:00:00-07:00').getTime(), closed = Date.now() > CUTOFF;
     var boxes = [].slice.call(f.querySelectorAll('input[name="bread"]'));
-    var status = document.getElementById('pickCount'), errEl = document.getElementById('pickErr'), box = document.getElementById('xbBox');
-    var slots = [].slice.call(box.querySelectorAll('.xb-slot')), cta = document.getElementById('packCta');
+    var status = document.getElementById('pickCount'), errEl = document.getElementById('pickErr'), tray = document.getElementById('xbBox');
+    var slots = [].slice.call(tray.querySelectorAll('.xg-slot')), cta = document.getElementById('packCta');
+    var openers = [document.getElementById('xgOpen'), document.getElementById('xgOpen2')];
     var PRICE = { mini: '$34.99', full: '$79.99' }, order = [];
-    function loaf(b) {
-      var c = getComputedStyle(b.closest('.xb-pick')), L = c.getPropertyValue('--loaf').trim(), G = c.getPropertyValue('--glaze').trim(), top = b.dataset.top, deco = '';
-      if (top === 'stripes') deco = '<path d="M22 22l6 12M40 20l6 12M58 22l6 12M76 24l5 10" stroke="#d61f3c" stroke-width="4" stroke-linecap="round"/>';
-      if (top === 'dots' || top === 'nutmeg') deco = '<g fill="' + (top === 'dots' ? '#7a4a22' : '#b27a3a') + '"><circle cx="30" cy="27" r="1.8"/><circle cx="48" cy="24" r="1.8"/><circle cx="62" cy="28" r="1.8"/><circle cx="74" cy="25" r="1.8"/><circle cx="40" cy="30" r="1.5"/></g>';
-      if (top === 'sugar') deco = '<g fill="#a8642a"><rect x="28" y="25" width="3" height="3" rx="1"/><rect x="46" y="22" width="3" height="3" rx="1"/><rect x="64" y="26" width="3" height="3" rx="1"/></g>';
-      return '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="M10 30c0-12 18-20 40-20s40 8 40 20v22c0 4-3 7-7 7H17c-4 0-7-3-7-7z" fill="' + L + '"/>' +
-        '<path d="M10 30c0-12 18-20 40-20s40 8 40 20c0 4-3 4-5 8-2 5-6 5-7 0-1-4-5-4-6 1-1 6-6 6-7 0-1-5-5-5-7 0-1 7-7 7-8 0-1-5-5-5-7 1-2 6-7 5-7-1-1-4-5-4-7 0-2 4-6 3-7-1-1-3-4-4-6-3z" fill="' + G + '"/>' + deco +
-        '<path d="M16 54h68" stroke="rgba(0,0,0,.15)" stroke-width="2"/></svg>';
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function open(focusFirst) {
+      if (sec.classList.contains('open') || sec.classList.contains('opening')) return;
+      sec.classList.add('opening');
+      openers.forEach(function (o) { if (o) o.setAttribute('aria-expanded', 'true'); });
+      setTimeout(function () {
+        sec.classList.add('open'); sec.classList.remove('opening');
+        if (focusFirst) boxes[0].focus({ preventScroll: true });
+      }, still ? 0 : 1100);
     }
+    openers.forEach(function (o) { if (o) o.addEventListener('click', function () { open(true); }); });
+    if (location.hash === '#pack' || location.hash === '#open') open(false);
+    document.querySelectorAll('a[href="#pack"]').forEach(function (a) {
+      a.addEventListener('click', function () { setTimeout(function () { open(false); }, 650); });
+    });
+
     function render() {
       slots.forEach(function (sl, i) {
         var b = order[i];
         if (!b) { sl.innerHTML = ''; sl.classList.remove('full'); sl.removeAttribute('data-key'); return; }
         if (sl.getAttribute('data-key') === b.value) return;
         sl.setAttribute('data-key', b.value); sl.classList.remove('full'); void sl.offsetWidth; sl.classList.add('full');
-        sl.innerHTML = loaf(b) + '<span>' + b.dataset.name + '</span>';
+        sl.innerHTML = '<img src="' + b.dataset.img + '" alt=""><span>' + b.dataset.name + '</span>';
+      });
+      boxes.forEach(function (b) {
+        var n = order.indexOf(b), m = b.parentNode.querySelector('.xg-mark');
+        if (n > -1) m.setAttribute('data-n', n + 1); else m.removeAttribute('data-n');
       });
       var n = order.length;
-      box.classList.toggle('closed', n === 4);
-      status.textContent = n === 0 ? 'Your box is empty. Pick 4 breads.' : n < 4 ? (4 - n) + ' more to fill your box' : 'Your Christmas Box is wrapped and ready ✨';
+      status.textContent = n === 0 ? 'Choose four breads to fill your box.' : n < 4 ? n + ' of 4 chosen. ' + (4 - n) + ' to go.' : 'Your box is full and ready to wrap.';
       boxes.forEach(function (b) { b.disabled = !b.checked && n >= 4; });
       if (n === 4) errEl.hidden = true;
-      cta.textContent = (n === 4 ? 'Wrap it up' : 'Pick ' + (4 - n) + ' more') + ' · ' + PRICE[f.size.value];
+      if (!closed) cta.textContent = (n === 4 ? 'Wrap it up' : 'Choose ' + (4 - n) + ' more') + ' · ' + PRICE[f.size.value];
     }
     boxes.forEach(function (b) {
       b.addEventListener('change', function () {
@@ -550,12 +622,12 @@
       });
     });
     f.addEventListener('change', function (e) { if (e.target.name !== 'bread') render(); });
-    f.querySelectorAll('.xb-qbtn').forEach(function (q) {
+    f.querySelectorAll('.xg-qbtn').forEach(function (q) {
       q.addEventListener('click', function () { f.qty.value = Math.max(1, Math.min(10, (parseInt(f.qty.value, 10) || 1) + parseInt(q.dataset.q, 10))); });
     });
-    render();
     var btn = f.querySelector('button[type="submit"]');
     if (closed) { btn.disabled = true; cta.textContent = 'Pre-orders closed'; var hc = document.getElementById('hx-closed'); hc.innerHTML = '<p>Christmas Box pre-orders are closed. <a href="contact">Message us</a> and we\'ll see what we can do, or order from the <a href="menu#browse-menu">full menu</a>.</p>'; hc.style.display = 'block'; }
+    render();
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (closed || !window.UBCCheckout) return;
@@ -569,17 +641,6 @@
         note: (delivery ? 'Delivered ' : 'Ready for pickup ') + day + '. We text you when it is ready.'
       });
     });
-  })();
-  /* snow over the box section too */
-  (function () {
-    var c = document.querySelector('.xb-snow');
-    if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var x = c.getContext('2d'), fl = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), run = false;
-    function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); window.addEventListener('resize', size);
-    for (var i = 0; i < Math.min(120, W / 10); i++) fl.push({ x: Math.random() * W, y: Math.random() * H, r: .7 + Math.random() * 2.2, s: .25 + Math.random() * .7, w: Math.random() * 6.28 });
-    function tick() { if (!run) return; x.clearRect(0, 0, W, H); x.fillStyle = '#fff'; fl.forEach(function (f) { f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .35; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } x.globalAlpha = .25 + f.r / 5; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); }); x.globalAlpha = 1; requestAnimationFrame(tick); }
-    new IntersectionObserver(function (e) { var was = run; run = e[0].isIntersecting; if (run && !was) tick(); }).observe(c);
   })();
   </script>
   <script>
@@ -596,27 +657,6 @@
         location.href = 'menu?cart=open#browse-menu';
       });
     });
-  })();
-  /* gentle snowfall over the hero */
-  (function () {
-    var c = document.querySelector('.hx-snow');
-    if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var x = c.getContext('2d'), flakes = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
-    function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); window.addEventListener('resize', size);
-    var n = Math.round(Math.min(140, W / 9));
-    for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 2.4, s: 0.3 + Math.random() * 0.9, w: Math.random() * 6.28 });
-    (function tick() {
-      x.clearRect(0, 0, W, H);
-      x.fillStyle = 'rgba(255,255,255,0.85)';
-      flakes.forEach(function (f) {
-        f.y += f.s; f.w += 0.012; f.x += Math.sin(f.w) * 0.4;
-        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-        x.globalAlpha = 0.35 + f.r / 4; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill();
-      });
-      x.globalAlpha = 1;
-      requestAnimationFrame(tick);
-    })();
   })();
   </script>
 <link rel="stylesheet" href="/css/a11y.css?v=4">
