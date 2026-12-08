@@ -214,6 +214,11 @@
       .xg-slot.full { animation: none; }
     }
 
+    .xg-nophoto, .hx-nophoto { display: grid !important; place-items: center; background: radial-gradient(120% 90% at 50% 0%, #3a2c20, #15100c 72%) !important; position: relative; }
+    .hx-nophoto { aspect-ratio: 4 / 3; }
+    .xg-nophoto i, .hx-nophoto i, .xg-mono { font: italic 400 clamp(1.6rem, 3vw, 2.4rem)/1 'Playfair Display', Georgia, serif; color: #f1e2bd; }
+    .xg-nophoto::after, .hx-nophoto::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(216,189,134,.3); border-radius: 3px; }
+    .xg-slot .xg-mono { font-size: 1rem; position: relative; top: -10px; }
     /* photo cards for the Christmas breads list */
     .hx-xmas { padding: 0 !important; overflow: hidden; }
     .hx-xmas img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
@@ -306,7 +311,7 @@
             <span class="hx-deadline">Only 50 boxes &middot; Order by 6pm Monday, Dec 21 &middot; Ready Wed, Dec 23 or Thu, Dec 24</span><br>
             <a href="#pack" class="hx-btn">Open the Christmas Box</a> <a href="#gifts" class="hx-btn ghost">Give bread as a gift</a>
           </div>
-          <img src="img/breads/peppermint.jpg" alt="Peppermint bread with peppermint glaze and crushed candy cane" width="1200" height="900">
+          <img src="images/2026/03/IMG_0017-scaled-web.jpg" alt="Peppermint bread with peppermint glaze and crushed candy cane" width="1200" height="900">
         </div>
       </section>
 
@@ -342,13 +347,13 @@
                   <span class="xg-txt"><b>Gingerbread</b><small>with Vanilla Cream</small></span></span>
                 </label>
                 <label class="xg-card" style="--i:1">
-                  <input type="checkbox" name="bread" value="peppermint" data-name="Peppermint" data-sub="with Peppermint Glaze" data-img="img/breads/peppermint.jpg">
-                  <span class="xg-card-in"><span class="xg-photo"><img src="img/breads/peppermint.jpg" alt="Peppermint bread with glaze and crushed candy cane" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <input type="checkbox" name="bread" value="peppermint" data-name="Peppermint" data-sub="with Peppermint Glaze" data-img="images/2026/03/IMG_0017-scaled-web.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="images/2026/03/IMG_0017-scaled-web.jpg" alt="Peppermint bread with glaze and crushed candy cane" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
                   <span class="xg-txt"><b>Peppermint</b><small>with Peppermint Glaze</small></span></span>
                 </label>
                 <label class="xg-card" style="--i:2">
-                  <input type="checkbox" name="bread" value="eggnog" data-name="Eggnog" data-sub="with Eggnog Glaze" data-img="img/breads/eggnog.jpg">
-                  <span class="xg-card-in"><span class="xg-photo"><img src="img/breads/eggnog.jpg" alt="Eggnog bread with eggnog glaze" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <input type="checkbox" name="bread" value="eggnog" data-name="Eggnog" data-sub="with Eggnog Glaze" data-img="">
+                  <span class="xg-card-in"><span class="xg-photo xg-nophoto" aria-hidden="true"><i>Eggnog</i></span><span class="xg-mark" aria-hidden="true"></span>
                   <span class="xg-txt"><b>Eggnog</b><small>with Eggnog Glaze</small></span></span>
                 </label>
                 <label class="xg-card" style="--i:3">
@@ -362,8 +367,8 @@
                   <span class="xg-txt"><b>Sweet Potato</b><small>with Brown Sugar Vanilla Glaze</small></span></span>
                 </label>
                 <label class="xg-card" style="--i:5">
-                  <input type="checkbox" name="bread" value="caramelapple" data-name="Apple Crisp Bread" data-sub="with Homemade Caramel" data-img="images/2025/06/processed-50F7D6A9-3666-46CE-889C-FC14CD606566-web.jpg">
-                  <span class="xg-card-in"><span class="xg-photo"><img src="images/2025/06/processed-50F7D6A9-3666-46CE-889C-FC14CD606566-web.jpg" alt="Apple crisp bread with homemade caramel" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
+                  <input type="checkbox" name="bread" value="caramelapple" data-name="Apple Crisp Bread" data-sub="with Homemade Caramel" data-img="images/2026/03/IMG_0021-scaled-web.jpg">
+                  <span class="xg-card-in"><span class="xg-photo"><img src="images/2026/03/IMG_0021-scaled-web.jpg" alt="Apple crisp bread with homemade caramel" loading="lazy" width="600" height="450"></span><span class="xg-mark" aria-hidden="true"></span>
                   <span class="xg-txt"><b>Apple Crisp Bread</b><small>with Homemade Caramel</small></span></span>
                 </label>
                 <label class="xg-card" style="--i:6">
@@ -428,12 +433,12 @@
             <div class="hx-buy"><button type="button" class="hx-add" data-id="44" data-name="Gingerbread with Vanilla Glaze" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="44" data-name="Gingerbread with Vanilla Glaze" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <img src="img/breads/peppermint.jpg" alt="Peppermint bread with glaze and crushed candy cane" loading="lazy" width="600" height="450">
+            <img src="images/2026/03/IMG_0017-scaled-web.jpg" alt="Peppermint bread with glaze and crushed candy cane" loading="lazy" width="600" height="450">
             <div class="hx-xbody"><h3>Peppermint with Peppermint Glaze</h3><p>Cool peppermint and crushed candy cane under a peppermint glaze.</p>
             <div class="hx-buy"><button type="button" class="hx-add" data-id="60" data-name="Peppermint Candy Cane Bread" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="60" data-name="Peppermint Candy Cane Bread" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <img src="img/breads/eggnog.jpg" alt="Eggnog bread with eggnog glaze" loading="lazy" width="600" height="450">
+            <div class="hx-nophoto" aria-hidden="true"><i>Eggnog</i></div>
             <div class="hx-xbody"><h3>Eggnog with Eggnog Glaze</h3><p>Nutmeg-kissed eggnog loaf with an eggnog glaze. Christmas morning in a slice.</p>
             <div class="hx-buy"><button type="button" class="hx-add" data-id="45" data-name="Eggnog Bread" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="45" data-name="Eggnog Bread" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
@@ -448,7 +453,7 @@
             <div class="hx-buy"><button type="button" class="hx-add" data-id="46" data-name="Sweet Potato Bread with Brown Sugar Vanilla Glaze" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="46" data-name="Sweet Potato Bread with Brown Sugar Vanilla Glaze" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
           <div class="hx-bread hx-xmas">
-            <img src="images/2025/06/processed-50F7D6A9-3666-46CE-889C-FC14CD606566-web.jpg" alt="Apple crisp bread with homemade caramel" loading="lazy" width="600" height="450">
+            <img src="images/2026/03/IMG_0021-scaled-web.jpg" alt="Apple crisp bread with homemade caramel" loading="lazy" width="600" height="450">
             <div class="hx-xbody"><h3>Apple Crisp Bread with Homemade Caramel</h3><p>Spiced apple loaf with a crisp crumb, finished with our homemade caramel.</p>
             <div class="hx-buy"><button type="button" class="hx-add" data-id="19" data-name="Apple Crisp Bread with Homemade Caramel" data-size="mini" data-price="10">Mini $10</button><button type="button" class="hx-add" data-id="19" data-name="Apple Crisp Bread with Homemade Caramel" data-size="full" data-price="23">Full $23</button></div></div>
           </div>
@@ -603,7 +608,7 @@
         if (!b) { sl.innerHTML = ''; sl.classList.remove('full'); sl.removeAttribute('data-key'); return; }
         if (sl.getAttribute('data-key') === b.value) return;
         sl.setAttribute('data-key', b.value); sl.classList.remove('full'); void sl.offsetWidth; sl.classList.add('full');
-        sl.innerHTML = '<img src="' + b.dataset.img + '" alt=""><span>' + b.dataset.name + '</span>';
+        sl.innerHTML = (b.dataset.img ? '<img src="' + b.dataset.img + '" alt="">' : '<i class="xg-mono">' + b.dataset.name + '</i>') + '<span>' + b.dataset.name + '</span>';
       });
       boxes.forEach(function (b) {
         var n = order.indexOf(b), m = b.parentNode.querySelector('.xg-mark');

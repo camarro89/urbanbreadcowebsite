@@ -1910,13 +1910,13 @@ function sigEarns(d){
   const place = ATLAS.find(p => p.breads.some(b => _bn(b[0]) === _bn(d.sig)));
   return !!place && place.id === BOX_PLACE[d.id];
 }
-/* real photos of our breads (matched by name; breads without a photo get a quiet monogram tile) */
+/* photos from the Urban Bread Co gallery (matched by the gallery's own labels; breads without a photo get a quiet monogram tile) */
 const BREAD_PHOTOS = [
   [/red velvet/i, "/images/2026/03/IMG_0029-scaled-web.jpg"],
   [/pineapple upside/i, "/images/2026/03/IMG_0024-scaled-web.jpg"],
   [/lemon poppy/i, "/images/2026/03/IMG_0028-scaled-web.jpg"],
   [/blue velvet/i, "/images/2026/03/IMG_0031-scaled-web.jpg"],
-  [/candy cane/i, "/img/breads/peppermint.jpg"],
+  [/candy cane/i, "/images/2026/03/IMG_0017-scaled-web.jpg"],
   [/white chocolate peppermint/i, "/images/2026/03/IMG_0022-scaled-web.jpg"],
   [/carrot cake/i, "/images/2026/03/IMG_0020-scaled-web.jpg"],
   [/apple crisp/i, "/images/2026/03/IMG_0021-scaled-web.jpg"],
@@ -1927,14 +1927,10 @@ const BREAD_PHOTOS = [
   [/^blueberry bread with lemon/i, "/images/2026/03/IMG_0016-scaled-web.jpg"],
   [/^gingerbread with/i, "/images/2026/03/20250926_061539-scaled-web.jpg"],
   [/salted caramel pretzel/i, "/images/2026/03/20250926_060715-scaled-web.jpg"],
-  [/^banana bread$/i, "/images/2026/03/IMG_5589-scaled-web.jpg"],
+  [/banana bread with caramel pecan/i, "/images/2025/10/banana-bread-with-Pecans-2-web.jpg"],
   [/honey cornbread/i, "/images/2026/03/IMG_8737-scaled-web.jpg"],
   [/pistachio/i, "/images/2025/06/processed-60491F71-E7FB-49DE-8CA6-6A086346422E-scaled-web.jpg"],
-  [/pumpkin spice bread with white/i, "/images/2025/06/processed-B3F85E79-F8A3-489F-88DD-39F2EBBF0B5E-web.jpg"],
-  [/german chocolate/i, "/img/breads/german-chocolate.jpg"],
-  [/mint chocolate chip/i, "/img/breads/mint-chocolate.jpg"],
-  [/boston cream/i, "/img/breads/boston-cream.jpg"],
-  [/^eggnog/i, "/img/breads/eggnog.jpg"]
+  [/pumpkin spice bread with white/i, "/images/2025/06/processed-B3F85E79-F8A3-489F-88DD-39F2EBBF0B5E-web.jpg"]
 ];
 const breadPhoto = name => { const m = BREAD_PHOTOS.find(r => r[0].test(name)); return m ? m[1] : ""; };
 const initial = name => esc(String(name).replace(/^(the|a)\s+/i, "").charAt(0).toUpperCase());
