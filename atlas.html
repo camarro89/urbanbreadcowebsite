@@ -528,6 +528,81 @@ button.cta{display:block;width:100%;border:0;cursor:pointer;font:700 15px/1.2 va
 }
 </style>
 
+
+<style>
+/* ===================== v2 · full-screen journey (Dec 2026) ===================== */
+/* the globe fills the whole screen; text and cards float over it */
+#stage{transition:opacity .9s ease}
+.app.open.has-bg #stage{opacity:0}
+/* the place itself becomes the background once you land */
+.dest-bg{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s;pointer-events:none;background:#05070d;overflow:hidden}
+.app.open .dest-bg.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+.dest-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.app.open .dest-bg.on img{animation:bgDrift 26s ease-out forwards}
+@keyframes bgDrift{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.dest-bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(5,7,13,.05) 0%,rgba(5,7,13,.25) 45%,rgba(5,7,13,.8) 100%),
+  linear-gradient(0deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.35) 30%,rgba(5,7,13,0) 55%),
+  linear-gradient(180deg,rgba(5,7,13,.7) 0%,rgba(5,7,13,0) 20%)}
+.bg-place{position:absolute;z-index:1;left:32px;right:calc(min(440px,100% - 32px) + 48px);bottom:calc(var(--rail-h,150px) + 24px);display:grid;gap:10px;color:#f4efe7;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+.bg-place small{font:600 12px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--glaze)}
+.bg-place b{font:800 clamp(3rem,8.5vw,8rem)/.9 var(--f-display);letter-spacing:-.02em}
+.bg-place span{font:500 15px/1.45 var(--f-body);max-width:34rem;color:rgba(244,239,231,.9)}
+.bg-credit{position:absolute;z-index:1;left:32px;bottom:calc(var(--rail-h,150px) + 4px);pointer-events:auto;font:500 10.5px/1.3 var(--f-mono);color:rgba(244,239,231,.7)}
+.bg-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dest-bg.failed img{display:none}
+/* the story card reads well over a photo */
+.panel{background:rgba(9,12,20,.82)}
+.app.open .dest-photo{display:none}
+
+/* a realistic plane: small next to a whole planet */
+.flight-plane{width:34px;height:34px}
+@media (max-width:720px){ .flight-plane{width:26px;height:26px} }
+
+/* one bright, can't-miss button at the bottom */
+.skip-btn{left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;font:800 16px/1 var(--f-body);letter-spacing:.01em;color:#1a0b04;background:var(--crust);border:0;border-radius:999px;padding:17px 30px;cursor:pointer;box-shadow:0 12px 34px rgba(255,107,53,.45),0 0 0 5px rgba(255,107,53,.18);animation:skipPulse 2.4s ease-in-out infinite}
+@media (hover:hover){ .skip-btn:hover{background:var(--glaze);border:0} }
+@keyframes skipPulse{0%,100%{box-shadow:0 12px 34px rgba(255,107,53,.45),0 0 0 5px rgba(255,107,53,.18)}50%{box-shadow:0 12px 34px rgba(255,107,53,.6),0 0 0 11px rgba(255,107,53,.08)}}
+@media (prefers-reduced-motion:reduce){ .skip-btn{animation:none} }
+/* while flying the cards step aside so the trip has the whole screen */
+.rail-wrap{transition:opacity .45s ease,transform .45s ease}
+.app.flying .rail-wrap{opacity:0;transform:translateY(24px);pointer-events:none}
+.app.flying .top .modes,.app.flying .top .all-btn,.app.flying .top .passport{opacity:.25;pointer-events:none}
+
+/* Taste Boxes: labelled, bigger, impossible to miss */
+.rail-wrap{background:linear-gradient(0deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.7) 60%,rgba(5,7,13,0) 100%);padding-top:34px}
+.rail-label{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 24px 12px;pointer-events:none}
+.rail-label b{font:800 13px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:#1a0b04;background:var(--crust);border-radius:999px;padding:7px 12px}
+.rail-label span{font:500 14px/1.3 var(--f-body);color:rgba(244,239,231,.85)}
+.stop{min-width:176px;padding:14px 16px;border-color:rgba(255,207,179,.22)}
+.stop strong{font-size:19px}
+.stop span{font-size:13.5px;font-weight:600}
+.stop:hover{transform:translateY(-2px)}
+/* order button always in reach inside the story */
+.buybar{position:sticky;bottom:-28px;z-index:2;margin:0 -24px -28px;padding:14px 24px 18px;background:linear-gradient(0deg,rgba(9,12,20,.98) 70%,rgba(9,12,20,0))}
+.buybar .cta{width:100%;box-shadow:0 10px 28px rgba(255,107,53,.35)}
+
+/* embedded on the homepage and taking over the screen */
+.skip-map{display:none}
+.takeover .skip-map{display:inline-flex}
+.app.flying .skip-map,.app.open .skip-map{display:none!important}
+.exit-btn{display:none;pointer-events:auto;font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(9,12,20,.7);border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer}
+.exit-btn:hover{border-color:var(--crust)}
+.takeover .exit-btn{display:inline-block}
+.takeover .rail-wrap{padding-bottom:84px}
+.rail-btn{top:72px}
+@media (max-width:720px){
+  .bg-place{display:none}
+  .bg-credit{left:16px;right:16px;bottom:calc(min(66%,var(--panel-h,66%)) + 16px);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .app.flying .passport,.app.open .passport{display:none}
+  .rail-btn{top:62px}
+  .rail-label{padding:0 16px 10px}
+  .rail-label span{font-size:12.5px}
+  .stop{min-width:150px}
+  .skip-btn{font-size:15px;padding:15px 24px}
+  .takeover .rail-wrap{padding-bottom:76px}
+}
+</style>
 <div class="app" id="app">
   <header class="top">
     <a class="brand" href="/" aria-label="Urban Bread Co — home" style="text-decoration:none;color:inherit"><b>Urban Bread Co</b><span>TASTE THE WORLD · THORNTON, CO</span></a>
@@ -539,6 +614,7 @@ button.cta{display:block;width:100%;border:0;cursor:pointer;font:700 15px/1.2 va
     <button class="passport" id="passport" type="button" title="Your Bread Passport: countries you have tasted (10 unlock a free mini loaf)"><span>Bread Passport</span><b><span id="passN">0</span>/<span id="passT">50</span></b><i><u id="passBar"></u></i></button>
     <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">♪ Sound on</button>
     <button class="home-btn" id="homeBtn" type="button">Back to Thornton</button>
+    <button class="exit-btn" id="exitBtn" type="button" aria-label="Leave the full-screen map">Exit ✕</button>
   </header>
 
   <section class="intro" aria-label="Introduction">
@@ -553,7 +629,9 @@ button.cta{display:block;width:100%;border:0;cursor:pointer;font:700 15px/1.2 va
     <button class="surprise" id="surprise" type="button">Surprise me</button>
     <span class="count" id="count"></span>
   </div>
+  <div class="dest-bg" id="destBg" aria-hidden="true"></div>
   <div class="rail-wrap">
+    <div class="rail-label" id="railLabel"><b>Taste Boxes</b><span>4 minis from each place · tap one and we'll fly you there</span></div>
     <button class="rail-btn prev" id="railPrev" type="button" aria-label="Scroll destinations left" hidden><span>‹</span></button>
     <nav class="rail" id="rail" aria-label="Destinations"></nav>
     <button class="rail-btn next" id="railNext" type="button" aria-label="Scroll destinations right" hidden><span>›</span></button>
@@ -567,7 +645,8 @@ button.cta{display:block;width:100%;border:0;cursor:pointer;font:700 15px/1.2 va
     <rect x="41.5" y="30.5" width="3.4" height="7" rx="1.6" fill="#9ea6b6"/><rect x="19.1" y="30.5" width="3.4" height="7" rx="1.6" fill="#9ea6b6"/>
     <path d="M30.2 8.6c.6-1.3 3-1.3 3.6 0l.4 1.6h-4.4z" fill="#1d2f4f"/>
   </svg></div>
-  <button class="skip-btn" id="skipBtn" type="button" hidden>Skip flight →</button>
+  <button class="skip-btn" id="skipBtn" type="button" hidden>Skip the flight <span aria-hidden="true">→</span></button>
+  <button class="skip-btn skip-map" id="skipMap" type="button">Skip the map <span aria-hidden="true">↓</span></button>
   <div class="zoom" id="zoom"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button></div>
   <div class="route" id="route" aria-live="polite"></div>
 
@@ -1197,6 +1276,7 @@ const finder = document.getElementById("finder");
 const q = document.getElementById("q");
 const countEl = document.getElementById("count");
 
+const railLabelEl = document.getElementById("railLabel");
 function card(d){
   const b = document.createElement("button");
   b.type = "button"; b.id = "stop-" + d.id;
@@ -1219,6 +1299,9 @@ function card(d){
 
 function renderRail(){
   rail.innerHTML = "";
+  railLabelEl.innerHTML = mode === "boxes"
+    ? `<b>Taste Boxes</b><span>4 minis from each place · tap one and we'll fly you there</span>`
+    : `<b>Every bread</b><span>Tap a region, a place or anywhere on the globe</span>`;
   const f = q.value.trim().toLowerCase();
   if (mode === "boxes"){ DEST.forEach(d => rail.appendChild(card(d))); rail.appendChild(seeAllCard()); railArrows(); return; }
   let list;
@@ -1396,27 +1479,28 @@ const railWrap = document.querySelector(".rail-wrap");
 function layout(){
   const box = app.getBoundingClientRect();
   const below = el => el.getBoundingClientRect().bottom - box.top;
-  const introShown = getComputedStyle(intro).display !== "none";
-  let top = below(topBar), left = 0;
-  if (introShown){
-    if (box.width > 900) left = Math.min(intro.getBoundingClientRect().right - box.left, box.width * 0.4);
-    else top = Math.max(top, below(intro));
-  }
-  const bottom = box.bottom - (finder.hidden ? railWrap : finder).getBoundingClientRect().top;
+  const resting = !app.classList.contains("flying") && !app.classList.contains("open");
+  const introShown = resting && getComputedStyle(intro).display !== "none";
+  // the globe always fills the screen; on wide screens with the intro showing, nudge its centre right of the text
+  let shift = 0;
+  let top = 0;
+  if (introShown && box.width > 900) shift = Math.round(Math.min(intro.getBoundingClientRect().right - box.left, box.width * 0.4) * 0.5);
+  else if (introShown) top = Math.max(0, below(intro) - 24); // phones: globe sits under the headline, not behind it
   stage.style.top = top + "px";
-  stage.style.left = left + "px";
-  stage.style.bottom = bottom + "px";
+  stage.style.bottom = "0px";
+  stage.style.left = shift + "px";
+  stage.style.right = (-shift) + "px";
   app.style.setProperty("--route-top", (below(topBar) + 8) + "px");
-  app.style.setProperty("--zoom-top", (top + 12) + "px");
+  app.style.setProperty("--zoom-top", (below(topBar) + 12) + "px");
   app.style.setProperty("--rail-h", Math.round(box.bottom - railWrap.getBoundingClientRect().top) + "px");
   app.style.setProperty("--panel-h", Math.round(box.height - below(topBar) - 78) + "px");
-  globe.width(stage.clientWidth).height(stage.clientHeight);
+  if (globe.width() !== stage.clientWidth || globe.height() !== stage.clientHeight) globe.width(stage.clientWidth).height(stage.clientHeight);
 }
 function size(){ layout(); railArrows(); }
 size();
 window.addEventListener("resize", size);
 if (document.fonts) document.fonts.ready.then(size);
-globe.pointOfView({ lat: 32, lng: -60, altitude: isPhone() ? 3.2 : 2.5 }, 0);
+globe.pointOfView({ lat: 32, lng: -60, altitude: isPhone() ? 2.3 : 2.5 }, 0);
 updateLayer(true);
 renderRail();
 updatePassport();
@@ -1431,6 +1515,7 @@ function landingView(d, alt = 0.42){
 function openRegion(r){
   if (r.items.length === 1) return select(r.items[0]);
   clearTimers();
+  hideBg();
   current = null; region = r;
   controls.autoRotate = false;
   app.classList.remove("open", "flying");
@@ -1449,6 +1534,7 @@ function worldView(){
 
 function select(d){
   clearTimers();
+  hideBg();
   current = d;
   if (d.atlas && !q.value) region = regionOf(d.id);
   controls.autoRotate = false;
@@ -1461,6 +1547,7 @@ function select(d){
   app.classList.remove("open");
   panel.setAttribute("aria-hidden", "true");
   app.classList.add("flying");
+  layout();
 
   const home = Math.abs(d.lat - HOME.lat) < 0.01 && Math.abs(d.lng - HOME.lng) < 0.01;
   const flies = !home && !reduced;
@@ -1753,7 +1840,25 @@ async function shareStamp(id){
 function closeShare(){ sharePop.hidden = true; sharePop.innerHTML = ""; }
 sharePop.addEventListener("click", e => { if (e.target === sharePop) closeShare(); });
 app.addEventListener("click", e => { const b = e.target.closest("[data-share]"); if (b) shareStamp(b.dataset.share); });
+function showBg(d){
+  const ph = photoFor(d);
+  const bg = document.getElementById("destBg");
+  if (!ph){ hideBg(); return; }
+  const lic = /^public domain/i.test(ph.license) ? "public domain" : (ph.licenseUrl ? `<a href="${esc(ph.licenseUrl)}" target="_blank" rel="noopener">${esc(ph.license)}</a>` : esc(ph.license));
+  const eyebrow = d.atlas ? (d.kind === "ingredient" ? "Key ingredient" : d.kind === "home" ? "Our original" : "Where it was born") : "Taste of";
+  bg.classList.remove("failed");
+  bg.innerHTML = `<img src="${esc(ph.src)}" alt="" decoding="async" onerror="this.parentNode.classList.add('failed')">
+    <div class="bg-place"><small>${eyebrow}</small><b>${esc(d.name)}</b><span>${esc(ph.caption)}</span></div>
+    <div class="bg-credit">Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist)}</a> (cropped), ${lic}</div>`;
+  requestAnimationFrame(() => { bg.classList.add("on"); app.classList.add("has-bg"); });
+}
+function hideBg(){
+  const bg = document.getElementById("destBg");
+  bg.classList.remove("on");
+  app.classList.remove("has-bg");
+}
 function show(){
+  if (current) showBg(current); else hideBg();
   document.getElementById("closeBtn").addEventListener("click", goHome);
   panel.scrollTop = 0;
   const withDoor = doorNext && current;
@@ -1809,7 +1914,8 @@ function openPanel(d){
       <div class="price"><b>$${d.price}</b><s>$${value} separately</s><em>You save $${save}</em></div>
       <button type="button" class="cta" data-order-box="${d.id}">Add the ${d.name} box to cart · $${d.price}</button>
       <p class="note">Baked fresh to order in Thornton. Pickup or Denver metro delivery.</p>
-    </div>`;
+    </div>
+    <div class="buybar"><button type="button" class="cta" data-order-box="${d.id}">Order the ${d.name} Taste Box · $${d.price}</button></div>`;
   show();
   paintStamps(panelIn);
 }
@@ -1837,7 +1943,9 @@ function openAtlas(d, home){
 function goHome(){
   clearTimers();
   current = null;
-  app.classList.remove("open", "flying");
+  app.classList.remove("open", "flying", "has-bg");
+  hideBg();
+  layout();
   panel.setAttribute("aria-hidden", "true");
   globe.arcsData([]).ringsData([]).pathsData([]);
   if (mode === "atlas" && region){
@@ -1848,7 +1956,7 @@ function goHome(){
   }
   renderRail();
   updateLayer(true);
-  globe.pointOfView({ lat: HOME.lat - 8, lng: HOME.lng, altitude: isPhone() ? 3.2 : 2.5 }, reduced ? 0 : 1800);
+  globe.pointOfView({ lat: HOME.lat - 8, lng: HOME.lng, altitude: isPhone() ? 2.3 : 2.5 }, reduced ? 0 : 1800);
   timers.push(setTimeout(() => { controls.autoRotate = !reduced; updateLayer(); }, 1900));
 }
 
@@ -1972,9 +2080,9 @@ function startFlight(d, done){
     const t2 = Math.min(1, t + 0.004), t1 = t2 - 0.008, q1 = gc.at(t1), q2 = gc.at(t2);
     const a1 = globe.getScreenCoords(q1.lat, q1.lng, altAt(t1)), a2 = globe.getScreenCoords(q2.lat, q2.lng, altAt(t2));
     const heading = Math.atan2(a2.y - a1.y, a2.x - a1.x) * 180 / Math.PI + 90;
-    const lift = Math.sin(Math.PI * t), scale = 0.7 + 0.55 * lift, sh = 3 + 18 * lift;
+    const lift = Math.sin(Math.PI * t), scale = 0.8 + 0.3 * lift, sh = 2 + 9 * lift;
     planeEl.style.transform = `translate(${s.x + stage.offsetLeft}px, ${s.y + stage.offsetTop}px) translate(-50%, -50%) rotate(${heading}deg) scale(${scale})`;
-    planeEl.style.filter = `drop-shadow(0 0 6px rgba(255,107,53,.55)) drop-shadow(${sh * 0.6}px ${sh}px ${3 + sh * 0.35}px rgba(0,0,0,.6))`;
+    planeEl.style.filter = `drop-shadow(0 0 3px rgba(255,107,53,.5)) drop-shadow(${sh * 0.6}px ${sh}px ${2 + sh * 0.3}px rgba(0,0,0,.55))`;
     if (miEl) miEl.textContent = Math.round(total * t).toLocaleString();
     if (raw < 1) f.raf = requestAnimationFrame(frame);
     else landFlight(f);
@@ -2285,9 +2393,35 @@ document.getElementById("passport").addEventListener("click", () => openSheet("p
 document.getElementById("homeBtn").addEventListener("click", () => { region = null; goHome(); });
 
 claimFromLink().then(() => loadPassport());
+if (location.hash === "#boxes") setTimeout(() => openSheet("boxes"), 600);
 watchOrder();
+/* ---------- homepage: the map takes over the whole screen ---------- */
+function toParent(msg){ try { if (window.parent !== window) window.parent.postMessage(Object.assign({ ubcAtlas: true }, msg), location.origin); } catch (e) {} }
+const touchDefault = controls.touches ? Object.assign({}, controls.touches) : null;
+function setTakeover(on){
+  document.documentElement.classList.toggle("takeover", on);
+  if (EMBED){
+    controls.enableZoom = on;
+    if (window.matchMedia("(pointer: coarse)").matches){
+      controls.touches = on ? { ONE: 0, TWO: 2 } : { ONE: -1, TWO: 3 };
+      globe.renderer().domElement.style.touchAction = on ? "none" : "pan-y";
+    }
+  }
+  size();
+}
+window.addEventListener("message", e => {
+  if (e.origin !== location.origin || !e.data || !e.data.ubcAtlasHost) return;
+  if ("takeover" in e.data) setTakeover(!!e.data.takeover);
+});
+document.getElementById("skipMap").addEventListener("click", () => { clearTimers(); toParent({ exit: "down" }); });
+document.getElementById("exitBtn").addEventListener("click", () => { clearTimers(); toParent({ exit: "up" }); });
+// picking a place on the homepage opens the full-screen trip
+app.addEventListener("click", e => { if (EMBED && !document.documentElement.classList.contains("takeover") && e.target.closest(".stop, .pin, .bubble")) toParent({ takeover: true }); }, true);
+toParent({ ready: true });
+
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
+  if (document.documentElement.classList.contains("takeover") && !current && sharePop.hidden && sheet.hidden){ toParent({ exit: "up" }); return; }
   if (!sharePop.hidden) closeShare();
   else if (!sheet.hidden) closeSheet();
   else if (current) goHome();

@@ -632,3 +632,18 @@ img[loading="lazy"] { background: var(--panel); }
 @media (max-width: 480px) {
   .ubc-drop-row { flex-direction: column; }
 }
+
+/* ============================================================
+   MORE ROOM (Dec 2026): once you scroll, the ticker tucks away
+   and the nav slims down so the page has space to breathe
+   ============================================================ */
+.ticker { transition: transform .35s ease; }
+.ubc-site-nav { transition: background .4s, box-shadow .4s, top .35s ease, height .35s ease; }
+.ubc-nav-logo-img { transition: width .35s ease, height .35s ease; }
+html.ubc-compact .ticker { transform: translateY(-100%); }
+html.ubc-compact .ubc-site-nav { top: 0; height: 64px; }
+html.ubc-compact .ubc-nav-logo-img { width: 46px; height: 46px; }
+html.ubc-compact .ubc-mobile-nav { top: 64px; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker, .ubc-site-nav, .ubc-nav-logo-img { transition: none; }
+}

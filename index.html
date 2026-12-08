@@ -211,7 +211,7 @@
   <!-- ── FONTS ── -->
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
   <!-- ── STYLES ── -->
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
 </head>
 <body>
 <!-- ── INTRO SPLASH OVERLAY ── -->
@@ -559,21 +559,88 @@
 .ubc-atlas-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; color: #FAF7F2; margin: 0; }
 .ubc-atlas-title em { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: var(--orange); }
 .ubc-atlas-sub { font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 1.05rem; line-height: 1.7; color: rgba(242,228,196,0.85); max-width: 40rem; margin: 0; }
-.ubc-atlas-frame { height: clamp(560px, 86vh, 880px); scroll-margin-top: calc(var(--nav-h) + var(--ticker-h)); }
+.ubc-atlas-frame { height: 100vh; height: 100svh; min-height: 520px; scroll-margin-top: 0; }
+.ubc-atlas-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.ubc-atlas-go { display: inline-flex; align-items: center; gap: 10px; font: 800 1rem/1 'Syne', sans-serif; letter-spacing: .02em; color: #1a0b04; background: var(--orange); border: 0; border-radius: 999px; padding: 16px 26px; cursor: pointer; text-decoration: none; box-shadow: 0 10px 30px rgba(255,107,53,.35); }
+.ubc-atlas-go:hover { filter: brightness(1.08); }
+.ubc-atlas-shop { display: inline-flex; align-items: center; gap: 8px; font: 700 .95rem/1 'Outfit', sans-serif; color: #FAF7F2; background: transparent; border: 1px solid rgba(255,107,53,.6); border-radius: 999px; padding: 15px 22px; cursor: pointer; text-decoration: none; }
+.ubc-atlas-shop:hover { background: rgba(255,107,53,.12); }
+/* full-screen takeover: the frame keeps its place in the page, the globe fills the screen */
+.ubc-atlas.takeover .ubc-atlas-frame iframe { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 2147483000; animation: ubcTake .45s ease both; }
+@keyframes ubcTake { from { opacity: .6; transform: scale(.985); } to { opacity: 1; transform: none; } }
+html.ubc-takeover, html.ubc-takeover body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .ubc-atlas.takeover .ubc-atlas-frame iframe { animation: none; } }
 .ubc-atlas-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #05070d; }
-@media (max-width: 720px) { .ubc-atlas { padding-top: 56px; } .ubc-atlas-frame { height: 80vh; min-height: 540px; } }
+@media (max-width: 720px) { .ubc-atlas { padding-top: 56px; } .ubc-atlas-actions a, .ubc-atlas-actions button { flex: 1 1 100%; justify-content: center; } }
 </style>
 <section class="ubc-atlas" id="atlas" aria-labelledby="atlas-title">
   <div class="ubc-atlas-head">
     <div class="ubc-atlas-kicker">Taste the World</div>
     <h2 class="ubc-atlas-title" id="atlas-title">Every loaf has a <em>hometown.</em></h2>
     <p class="ubc-atlas-sub">Pick a place below and we'll fly you there, show you where the bread was born, and pack four minis that taste like it. Switch to the Full Menu Atlas to see every bread we bake on the map.</p>
+    <div class="ubc-atlas-actions">
+      <button type="button" class="ubc-atlas-go" id="atlasGo">Start the journey <span aria-hidden="true">✈</span></button>
+      <a class="ubc-atlas-shop" href="/atlas#boxes" id="atlasShop">Shop Taste Boxes →</a>
+    </div>
   </div>
   <div class="ubc-atlas-frame">
     <iframe src="/atlas?embed=1" title="Bread Atlas: interactive globe of where our breads come from" loading="lazy" allow="web-share; clipboard-write"></iframe>
   </div>
 </section>
 
+
+<script>
+/* Bread Atlas takes over the whole screen when it comes into view (or when a trip starts) */
+(function () {
+  var sec = document.getElementById('atlas');
+  var wrap = sec && sec.querySelector('.ubc-atlas-frame');
+  var frame = wrap && wrap.querySelector('iframe');
+  if (!frame) return;
+  var on = false, armed = true;
+  function tell(v) { try { frame.contentWindow.postMessage({ ubcAtlasHost: true, takeover: v }, location.origin); } catch (e) {} }
+  function enter() {
+    if (on) return;
+    on = true; armed = false;
+    frame.loading = 'eager';
+    window.scrollTo({ top: wrap.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+    document.documentElement.classList.add('ubc-takeover');
+    sec.classList.add('takeover');
+    tell(true);
+    frame.focus({ preventScroll: true });
+  }
+  function exit(dir) {
+    if (!on) return;
+    on = false;
+    sec.classList.remove('takeover');
+    document.documentElement.classList.remove('ubc-takeover');
+    tell(false);
+    var navH = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72);
+    var next = sec.nextElementSibling;
+    while (next && /^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(next.tagName)) next = next.nextElementSibling;
+    var y = dir === 'down'
+      ? (next ? next.getBoundingClientRect().top + window.scrollY - 64 : wrap.getBoundingClientRect().bottom + window.scrollY)
+      : sec.getBoundingClientRect().top + window.scrollY - navH;
+    window.scrollTo({ top: y, behavior: 'instant' });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.intersectionRatio >= 0.9 && armed && !on) enter();
+        if (e.intersectionRatio < 0.3) armed = true;
+      });
+    }, { threshold: [0, 0.3, 0.9, 1] }).observe(wrap);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data || !e.data.ubcAtlas) return;
+    if (e.data.takeover) enter();
+    if (e.data.exit) exit(e.data.exit);
+    if (e.data.ready && on) tell(true);
+  });
+  document.addEventListener('keydown', function (e) { if (on && e.key === 'Escape') exit('up'); });
+  var go = document.getElementById('atlasGo');
+  if (go) go.addEventListener('click', enter);
+})();
+</script>
 
 <script>
 /* back from an order (/?order=thanks#atlas) or a /#atlas link: load the globe now and bring it into view */
@@ -1078,7 +1145,7 @@ document.querySelectorAll('.sm-press-card[data-yt]').forEach(function (card) {
       <span class="ubc-footer-credit">Website by <a href="https://www.sparkthebuzz.com" target="_blank" rel="noopener">Spark the Buzz</a></span>
     </div>
   </footer>
-<script src="/js/main.js?v=6"></script>
+<script src="/js/main.js?v=7"></script>
 <script>
   document.querySelectorAll('.collection-cat').forEach(function (link) {
     link.addEventListener('click', function (e) {

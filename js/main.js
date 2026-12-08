@@ -6,6 +6,7 @@
   if (nav) {
     function onScroll() {
       nav.classList.toggle('is-scrolled', window.scrollY > 40);
+      document.documentElement.classList.toggle('ubc-compact', window.scrollY > 120);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
