@@ -1855,7 +1855,7 @@ function showBg(d){
   const lic = /^public domain/i.test(ph.license) ? "public domain" : (ph.licenseUrl ? `<a href="${esc(ph.licenseUrl)}" target="_blank" rel="noopener">${esc(ph.license)}</a>` : esc(ph.license));
   const eyebrow = d.atlas ? (d.kind === "ingredient" ? "Key ingredient" : d.kind === "home" ? "Our original" : "Where it was born") : "Taste of";
   bg.classList.remove("failed");
-  bg.innerHTML = `<img src="${esc(ph.src)}" alt="" decoding="async" onerror="this.parentNode.classList.add('failed')">
+  bg.innerHTML = `<img src="${esc(ph.src)}" alt="${esc(ph.caption || d.name)}" decoding="async" onerror="this.parentNode.classList.add('failed')">
     <div class="bg-place"><small>${eyebrow}</small><b>${esc(d.name)}</b><span>${esc(ph.caption)}</span></div>
     <div class="bg-credit">Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist)}</a> (cropped), ${lic}</div>`;
   requestAnimationFrame(() => { bg.classList.add("on"); app.classList.add("has-bg"); });
@@ -2261,7 +2261,7 @@ window.addEventListener("resize", () => { if (snow.raf) snowSize(); });
 /* cabin door over the story panel, swung open once the plane lands */
 function openDoor(name){
   door.innerHTML = `<span class="fz-win l"></span><span class="fz-win r"></span><span class="fz-stripe"></span><span class="cabin"></span>
-    <span class="leaf"><span class="leaf-win"></span><img class="leaf-logo" src="images/2025/10/Urban-Bread-Co-2026-Logo-transparent-300x300.png" alt=""><span class="leaf-stripe"></span><span class="leaf-handle"><i></i><b>Open</b></span><span class="leaf-sign">Welcome to<strong>${esc(name)}</strong></span></span>`;
+    <span class="leaf"><span class="leaf-win"></span><img class="leaf-logo" src="images/2025/10/Urban-Bread-Co-2026-Logo-transparent-300x300.png" alt="Urban Bread Co logo"><span class="leaf-stripe"></span><span class="leaf-handle"><i></i><b>Open</b></span><span class="leaf-sign">Welcome to<strong>${esc(name)}</strong></span></span>`;
   panel.classList.remove("door-go");
   void panel.offsetWidth;
   panel.classList.add("door-go");
@@ -2440,7 +2440,7 @@ function renderBoxes(){
   sheetBody.innerHTML = `<p class="sheet-intro">${DEST.length} boxes, and every bread on the menu is in at least one. Four minis from one corner of the world, boxed together for less than buying them separately.</p>
     <div class="xgrid">${DEST.map(d => `
       <article class="xcard">
-        <div class="xhead">${photoFor(d) ? `<img class="xphoto" src="${photoFor(d).src}" alt="" loading="lazy" decoding="async" width="1200" height="560" onerror="this.remove()">` : ""}<div class="eyebrow">Taste of</div><h3>${d.name}</h3></div>
+        <div class="xhead">${photoFor(d) ? `<img class="xphoto" src="${photoFor(d).src}" alt="${esc(d.name)}" loading="lazy" decoding="async" width="1200" height="560" onerror="this.remove()">` : ""}<div class="eyebrow">Taste of</div><h3>${d.name}</h3></div>
         <p class="sigl">Signature: ${d.sig}</p>
         <ul>${d.box.map(b => `<li><span>${b[0]}</span><span>${b[1]} · $${MINI[b[1]]}</span></li>`).join("")}</ul>
         <div class="price"><b>$${d.price}</b><s>$${valueOf(d)} separately</s></div>

@@ -6,7 +6,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Christmas Box &amp; Holiday Breads, Thornton CO | Urban Bread Co</title>
-  <meta name="description" content="Happy Holidays! Pre-order the Urban Bread Co Christmas Box: pick any 4 holiday breads. 4 minis $34.99 or 4 full loaves $79.99. Order by Mon Dec 21, ready Dec 23 or 24." />
+  <meta name="description" content="Pre-order the Urban Bread Co Christmas Box: any 4 holiday breads. 4 minis $34.99 or 4 full loaves $79.99. Order by Dec 21, ready Dec 23 or 24." />
   <link rel="canonical" href="https://www.urbanbreadco.com/holiday" />
   <meta property="og:title" content="Christmas Box &amp; Holiday Breads, Thornton CO | Urban Bread Co" />
   <meta property="og:description" content="Happy Holidays! Pre-order the Urban Bread Co Christmas Box: pick any 4 holiday breads. 4 minis $34.99 or 4 full loaves $79.99. Order by Mon Dec 21, ready Dec 23 or 24." />
@@ -623,7 +623,7 @@
         if (!b) { sl.innerHTML = ''; sl.classList.remove('full'); sl.removeAttribute('data-key'); return; }
         if (sl.getAttribute('data-key') === b.value) return;
         sl.setAttribute('data-key', b.value); sl.classList.remove('full'); void sl.offsetWidth; sl.classList.add('full');
-        sl.innerHTML = (b.dataset.img ? '<img src="' + b.dataset.img + '" alt="">' : '<i class="xg-mono">' + b.dataset.name + '</i>') + '<span>' + b.dataset.name + '</span>';
+        sl.innerHTML = (b.dataset.img ? '<img src="' + b.dataset.img + '" alt="' + b.dataset.name + ' Christmas bread">' : '<i class="xg-mono">' + b.dataset.name + '</i>') + '<span>' + b.dataset.name + '</span>';
       });
       boxes.forEach(function (b) {
         var n = order.indexOf(b), m = b.parentNode.querySelector('.xg-mark');
