@@ -26,7 +26,7 @@
 
   var css = '' +
     '.ubcx-back{position:fixed;inset:0;z-index:99999;background:rgba(8,5,0,.78);display:grid;place-items:center;padding:16px;font-family:Outfit,system-ui,sans-serif}' +
-    '.ubcx{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#150d05;color:#faf7f2;border:1px solid rgba(242,228,196,.18);border-radius:18px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.6)}' +
+    '.ubcx{width:min(480px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;-webkit-overflow-scrolling:touch;background:#150d05;color:#faf7f2;border:1px solid rgba(242,228,196,.18);border-radius:18px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.6)}' +
     '.ubcx h2{font-family:Syne,sans-serif;font-weight:800;font-size:1.5rem;margin:0 0 4px}' +
     '.ubcx .sub{margin:0 0 16px;color:rgba(242,228,196,.8);font-size:.95rem}' +
     '.ubcx label{display:block;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,228,196,.85);margin:12px 0 6px}' +
@@ -38,6 +38,9 @@
     '.ubcx fieldset.addr{border:1px solid rgba(242,228,196,.18);border-radius:12px;padding:4px 12px 12px;margin:14px 0 0}' +
     '.ubcx fieldset.addr legend{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#ffcfb3;padding:0 6px}' +
     '.ubcx .two{display:grid;grid-template-columns:1fr 110px;gap:10px}' +
+    '.ubcx input[type=date]{color-scheme:dark;min-height:48px}' +
+    '.ubcx textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;color:#faf7f2;background:#0d0900;border:1px solid rgba(242,228,196,.25);border-radius:10px;padding:12px 14px;min-height:70px;resize:vertical}' +
+    '.ubcx .hint{font-size:.82rem;color:rgba(242,228,196,.7);margin:6px 0 0}' +
     '.ubcx .sum{margin:18px 0 0;border-top:1px solid rgba(242,228,196,.15);padding-top:14px;font-size:.95rem}' +
     '.ubcx .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}' +
     '.ubcx .row span:first-child{color:rgba(242,228,196,.85)}' +
@@ -53,10 +56,19 @@
     '.ubcx button:focus-visible{outline:2px solid #ffcfb3;outline-offset:2px}' +
     '.ubcx .safe{margin:12px 0 0;font-size:.82rem;color:rgba(242,228,196,.7);text-align:center}';
 
+  function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function dayToYmd(day) { // "Wed Dec 23" -> "2026-12-23"
+    var now = new Date(), d = new Date(String(day).replace(/^[A-Za-z]{3},?\s+/, '') + ' ' + now.getFullYear());
+    if (isNaN(d)) return '';
+    if (d < new Date(now.getFullYear(), now.getMonth(), now.getDate() - 60)) d.setFullYear(d.getFullYear() + 1);
+    return ymd(d);
+  }
   function start(opts) {
     if (!opts || !opts.items || !opts.items.length) return;
     if (!document.getElementById('ubcx-style')) { var st = document.createElement('style'); st.id = 'ubcx-style'; st.textContent = css; document.head.appendChild(st); }
     var c = savedContact(), a = c.address || {}, lastFocus = document.activeElement;
+    var fixedDay = opts.day ? dayToYmd(opts.day) : '';
+    var t0 = new Date(), minDay = ymd(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + 1)), maxDay = ymd(new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + 90));
     var back = document.createElement('div');
     back.className = 'ubcx-back';
     back.innerHTML = '<div class="ubcx" role="dialog" aria-modal="true" aria-labelledby="ubcx-title">' +
@@ -66,12 +78,16 @@
       '<label for="ubcx-name">Name</label><input id="ubcx-name" name="name" autocomplete="name" required value="' + esc(c.name || '') + '">' +
       '<label for="ubcx-email">Email</label><input id="ubcx-email" name="email" type="email" autocomplete="email" required value="' + esc(c.email || '') + '">' +
       '<label for="ubcx-phone">Mobile phone</label><input id="ubcx-phone" name="phone" type="tel" autocomplete="tel" required value="' + esc(c.phone || '') + '">' +
+      (fixedDay ? '<p class="hint">' + (opts.delivery ? 'Delivery' : 'Pickup') + ' day: <b>' + esc(opts.day) + '</b></p>' :
+        '<label for="ubcx-want">' + (opts.delivery ? 'Delivery date' : 'Pickup date') + '</label><input id="ubcx-want" name="want" type="date" required min="' + minDay + '" max="' + maxDay + '">' +
+        '<p class="hint">Breads are baked to order, so pick tomorrow or later. Need it today? Call (720) 266-8231.</p>') +
       (opts.delivery ? '<fieldset class="addr"><legend>Delivery address (Colorado)</legend>' +
         '<label for="ubcx-street">Street address</label><input id="ubcx-street" name="street" autocomplete="address-line1" required value="' + esc(a.street || '') + '">' +
         '<label for="ubcx-unit">Apt / unit (optional)</label><input id="ubcx-unit" name="unit" autocomplete="address-line2" value="' + esc(a.unit || '') + '">' +
         '<div class="two"><div><label for="ubcx-city">City</label><input id="ubcx-city" name="city" autocomplete="address-level2" required value="' + esc(a.city || '') + '"></div>' +
         '<div><label for="ubcx-zip">ZIP</label><input id="ubcx-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required value="' + esc(a.zip || '') + '"></div></div>' +
         '</fieldset>' : '') +
+      '<label for="ubcx-note">Notes (optional)</label><textarea id="ubcx-note" name="note" maxlength="300" placeholder="Gate code, best time, gift message, allergies…"></textarea>' +
       '<label class="opt"><input type="checkbox" name="breadDrop"> Email me Bread Drops: new breads, holiday pre-orders and specials. Unsubscribe anytime.</label>' +
       '<div class="hp" aria-hidden="true"><label for="ubcx-web">Website</label><input id="ubcx-web" name="website" tabindex="-1" autocomplete="off"></div>' +
       '<div class="sum" aria-live="polite">Calculating your total…</div>' +
@@ -126,6 +142,9 @@
       if (contact.name.length < 2) return showErr('Please enter your name.'), form.name.focus();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) return showErr('Please enter a valid email address.'), form.email.focus();
       if (contact.phone.replace(/\D/g, '').length < 10) return showErr('Please enter a 10-digit phone number.'), form.phone.focus();
+      var want = fixedDay || (form.want ? form.want.value : '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(want)) return showErr('Please choose a ' + (opts.delivery ? 'delivery' : 'pickup') + ' date.'), form.want && form.want.focus();
+      if (!fixedDay && (want < minDay || want > maxDay)) return showErr('Please choose a date from tomorrow up to 3 months out.'), form.want.focus();
       var address = null;
       if (opts.delivery) {
         address = { street: form.street.value.trim(), unit: form.unit.value.trim(), city: form.city.value.trim(), zip: form.zip.value.replace(/\D/g, '') };
@@ -138,7 +157,7 @@
       var tab = null;
       try { tab = window.open('', '_blank'); if (tab) tab.document.write('<p style="font:16px system-ui;padding:24px">Preparing your secure payment…</p>'); } catch (x) { tab = null; }
       pay.disabled = true; pay.textContent = 'Preparing secure payment…'; showErr('');
-      post('/api/checkout.php', Object.assign({}, base, { contact: contact, address: address, passport: passportId(), website: form.website.value, breadDrop: form.breadDrop.checked })).then(function (r) {
+      post('/api/checkout.php', Object.assign({}, base, { contact: contact, address: address, passport: passportId(), website: form.website.value, breadDrop: form.breadDrop.checked, want: want, note: form.note.value.trim().slice(0, 300) })).then(function (r) {
         if (!r.ok) { if (tab) tab.close(); pay.disabled = false; pay.textContent = 'Continue to secure payment'; return showErr(r.error); }
         try { localStorage.setItem(ORDER_KEY, r.order); } catch (x) {}
         if (opts.onCreated) try { opts.onCreated(r); } catch (x) {}
